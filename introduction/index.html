@@ -1,157 +1,67 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <!-- Naka-link na sa external stylesheet; tinanggal ko yung duplicate <style> block sa loob para isang source of truth lang -->
   <link rel="stylesheet" href="css/rwd.css?version=0.1">
+  <!-- Importante to para gumana nang tama yung media queries sa phone/tablet/desktop -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-- {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Lucida Sans", sans-serif;
-  font-size: 17px;
-}
-
-.grid-container {
-  display: grid;
-  grid-template-areas:
-    'header'
-    'menu'
-    'main'
-    'facts'
-    'footer';
-  background-color: white;
-  gap: 10px;  
-}
-
-.header {
-  grid-area: header;
-  background-color: purple;
-  text-align: center;
-  color: #ffffff;
-}
-
-.header > h1 {
-  font-size: 40px;
-}
-
-.menu {
-  grid-area: menu;
-  }
-  
-.menu ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-}
-
-.menu li {
-  padding: 8px;
-  margin-bottom: 7px;
-  background-color: #33b5e5;
-  color: #ffffff;
-}
-
-.menu li:hover {
-  background-color: #0099cc;
-}
-  
-.content {
-  grid-area: main;
-}
-
-.content > h1 {
-  font-size: 30px;
-  margin-bottom: 7px;
-}
-
-.content > p {
-  margin-bottom: 7px;
-}
-
-.facts {
-  grid-area: facts;
-  border: 1px solid #0099cc;
-  background-color: beige;
-  padding: 10px;
-}
-
-.facts > h2 {
-  font-size: 20px;
-}
-
-.facts li {
-  margin-bottom: 5px;
-}
-
-.footer {
-  grid-area: footer;
-  background-color: #0099cc;
-  color: #ffffff;
-  text-align: center;
-}
-
-@media (min-width: 600px) {
-  .header {grid-area: 1 / span 6;}
-  .menu {grid-area: 2 / span 1;}
-  .content {grid-area: 2 / span 4;}
-  .facts {grid-area: 3 / span 6;}
-  .footer {grid-area: 4 / span 6;}
-}
-
-@media (min-width: 768px) {
-  .header {grid-area: 1 / span 6;}
-  .menu {grid-area: 2 / span 1;}
-  .content {grid-area: 2 / span 4;}
-  .facts {grid-area: 2 / span 1;}
-  .footer {grid-area: 3 / span 6;}
-}
-</style>
 </head>
 <body>
 
+<!-- Outer wrapper na naka-display: grid sa rwd.css -->
 <div class="grid-container">
 
-<div class="header"><h1>Clem's Space</h1></div>
+  <!-- Top banner section -->
+  <div class="header"><h1>Clem's Space</h1></div>
 
-<div class="menu">
-  <ul>
-    <li>About</li>
-    <li>IT Experience</li>
-    <li>Interests</li>
-    <li>Goals</li>
-    <li>Gallery</li>
-  </ul>
+  <!-- Navigation list (pwede pa natin gawing clickable links/sections pag pair programming na) -->
+  <div class="menu">
+    <ul>
+      <li>About</li>
+      <li>IT Experience</li>
+      <li>Interests</li>
+      <li>Goals</li>
+      <li>Gallery</li>
+    </ul>
+  </div>
+
+  <!-- Main intro & personality highlights -->
+  <div class="content">
+    <h1>Samantha Erin B. Aquino</h1>
+    <p>Nice to meet you! &lt;3 &bull; BS Information Technology Student</p>
+    <p>"im coding games &amp; studying IT!"</p>
+    <p>[&#9733; STEM GIRL] [&#129419; MAACKII] [&#127918; GAMER]</p>
+  </div>
+
+  <!-- Sidebar / quick bio card -->
+  <div class="facts">
+    <h2>Quick Info:</h2>
+    <ul>
+      <li>Nickname: Clem &#128156;</li>
+      <li>Major: 2nd Year BSIT</li>
+      <li>Age: 19 Years Old</li>
+      <li>Birthday: Sept. 13, 2007</li>
+      <li>Address: Las Pinas, Metro Manila</li>
+      <li>Location: Philippines &#127477;&#127469;</li>
+      <li>Contact No.: 0955 903 9902</li>
+      <li>College: Asia Pacific College</li>
+      <li>Status: Scholar (3 Grants) &#10024; &bull; ONLINE &amp; CODING</li>
+      <li>Favorite Bug: Papilio maackii &#129419;</li>
+    </ul>
+  </div>
+
+  <!-- Bottom greeting bar -->
+  <div class="footer"><p>WELCOME TO MY COZY LITTLE CORNER OF THE WEB!</p></div>
+
 </div>
 
-<div class="content">
-  <h1>Samantha Erin B. Aquino</h1>
-  <p>Nice to meet you! &lt;3 &bull; BS Information Technology Student</p>
-  <p>"im coding games &amp; studying IT!"</p>
-  <p>[&#9733; STEM GIRL] [&#129419; MAACKII] [&#127918; GAMER]</p>
-</div>  
-
-<div class="facts">
-  <h2>Quick Info:</h2>
-  <ul>
-    <li>Nickname: Clem &#128156;</li>
-    <li>Major: 2nd Year BSIT</li>
-    <li>Age: 19 Years Old</li>
-    <li>Birthday: Sept. 13, 2007</li>
-    <li>Address: Las Pinas, Metro Manila</li>
-    <li>Location: Philippines &#127477;&#127469;</li>
-    <li>Contact No.: 0955 903 9902</li>
-    <li>College: Asia Pacific College</li>
-    <li>Status: Scholar (3 Grants) &#10024; &bull; ONLINE &amp; CODING</li>
-    <li>Favorite Bug: Papilio maackii &#129419;</li>
-  </ul>
-</div>
-
-<div class="footer"><p>WELCOME TO MY COZY LITTLE CORNER OF THE WEB!</p></div>
-  
-</div>
-
+<!--
+  Paalala lang: kung gagamitin natin yung myScript.js, objects.js, at classes.js,
+  kailangan may elements na may id="demo", id="demo2", at id="demo3" sa page,
+  tapos ilagay sa dulo ng <body> para loaded na yung HTML bago tumakbo yung JS:
+  <script src="js/myScript.js"></script>
+  <script src="js/objects.js"></script>
+  <script src="js/classes.js"></script>
+-->
 </body>
 </html>
-```[cite: 15, 16]
