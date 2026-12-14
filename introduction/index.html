@@ -1,279 +1,579 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- UTF-8 para di masira emojis at kaomojis; viewport para gumana responsive breakpoints ng Bootstrap -->
+  <!-- UTF-8 para gumana lahat ng emojis, kaomojis, at special characters nang walang random symbols -->
   <meta charset="utf-8">
+  <!-- Viewport para mag-adapt nang tama sa phone, tablet, at laptop screens -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nice to meet you! &lt;3 | Clem's Space</title>
-
-  <!-- Bootstrap 5.3 CSS & JS bundle (includes Popper for navbar collapse/toggles) via CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <title>Clem's Room | &lt;3</title>
 
   <style>
-    /* Custom lavender at plum palette ko — pinapatungan/dinadagdagan ko lang yung default Bootstrap styles */
+    /*
+      Color palette ko dito:
+      - Soft lavender (#efe7f7) + subtle dotted/grid background para may old-school MySpace / indie room vibe
+      - Crisp cream/white cards (#fffdfd) na may dashed/double borders at soft drop shadow
+      - Deep plum (#562670) at muted violet (#7c4d99) para sa headings/accents
+      - Sage/moss green (#4d7c5b) bilang contrast accent (inspired by the green/pink/lilac room aesthetic) para di puro pare-parehong purple
+    */
+    * {
+      box-sizing: border-box; /* Isasama padding at border sa width/height para di lumampas o sumabog yung boxes */
+    }
+
     body {
-      background-color: #f5f0fa; /* Soft lavender page background */
-      color: #4a3b5c; /* Dark plum text para readable */
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 18px 12px 36px;
+      background-color: #efe7f7;
+      /* Subtle polka-dot pattern gamit radial-gradient para mukhang cute web-room wallpaper kahit walang image file */
+      background-image: radial-gradient(#cdb8e6 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      color: #3f2e52; /* Mas madilim na plum-gray para madaling basahin nang matagal */
+      font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
     }
 
-    /* Reusable surface helper classes para consistent yung kulay ng cards/sections */
-    .bg-lavender-soft {
-      background-color: #e9def2;
-      color: #4a3b5c;
-    }
-    .bg-lavender-card {
-      background-color: #ffffff;
-      color: #4a3b5c;
-      border: 2px solid #d6c2e8;
-    }
-    .bg-plum-dark {
-      background-color: #5e2b7a; /* Deep purple para sa contrast blocks */
-      color: #ffffff;
-    }
-    .bg-plum-medium {
-      background-color: #7b4b94;
-      color: #ffffff;
-    }
-    .text-plum {
-      color: #662d82;
-    }
-    .badge-lavender {
-      background-color: #662d82;
-      color: #ffffff;
+    a {
+      color: #6b2d8a;
+      font-weight: bold;
+      text-decoration: none;
     }
 
-    /* Uniform crop sa 6 gallery thumbnails para pantay kahit magkakaiba aspect ratio ng photos */
-    .gallery-img {
-      width: 100%;
-      height: 130px;
-      object-fit: cover; /* Nag-ccrop nang maayos imbes na ma-stretch */
-      border-radius: 6px;
-      border: 2px solid #d6c2e8;
-    }
-
-    /* Ginamit ko !important dito kasi mas specific/prioritized minsan yung default Bootstrap .nav-link styles */
-    .nav-link {
-      color: #662d82 !important;
-      font-weight: 600;
-    }
-    .nav-link:hover {
-      color: #a855f7 !important;
+    a:hover {
+      color: #4d7c5b; /* Nagiging sage green pag naka-hover para cute contrast */
       text-decoration: underline;
+    }
+
+    /* Main centered room frame parang old-school personal homepage */
+    .room-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      background-color: #faf5ff;
+      border: 3px solid #8d5fb0;
+      outline: 3px dashed #e2c9f5; /* Double-border style na paborito sa Y2K / MySpace layouts */
+      box-shadow: 6px 6px 0px #c7a8e0; /* Hard retro offset shadow instead of blurry modern shadow */
+      padding: 14px;
+    }
+
+    /* Top banner parang room sign sa taas ng page */
+    .room-banner {
+      background: linear-gradient(90deg, #672f85 0%, #965cb8 55%, #6f9e7b 100%);
+      color: #ffffff;
+      border: 2px solid #451b5c;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .room-banner h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 0px #3c1750;
+    }
+
+    .room-tagline {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #f6ecff;
+    }
+
+    .status-pill {
+      background-color: #fff8e7;
+      color: #355e41;
+      border: 2px solid #4d7c5b;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    /* Navigation strip na parang MySpace / indie site link bar */
+    .top-nav {
+      background-color: #e6d6f5;
+      border: 2px solid #9d70be;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      background-color: #ffffff;
+      border: 1px solid #9d70be;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .nav-links a:hover {
+      background-color: #eef7f0;
+      border-color: #4d7c5b;
+    }
+
+    /*
+      3-column MySpace-style layout sa desktop:
+      - Left sidebar (230px): status, quick info, navigation mood
+      - Center column (1fr): welcome note, about me, IT experience, goals
+      - Right sidebar (240px): hobbies/interests, keepsakes gallery, quick links
+      Gamit ko CSS Grid dito para malinis yung columns at madaling i-stack sa mobile.
+    */
+    .room-layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 240px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Reusable box/widget card para sa bawat mini-module sa kwarto */
+    .widget-box {
+      background-color: #fffdfd;
+      border: 2px solid #a679c7;
+      box-shadow: 3px 3px 0px #dfc8f0;
+      padding: 11px 12px;
+    }
+
+    .widget-title {
+      margin: -11px -12px 10px -12px;
+      padding: 6px 10px;
+      background-color: #7b4699;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      border-bottom: 2px solid #53276b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Alternate header tint sa ilang boxes gamit sage/plum mix para di nakakasawa tingnan */
+    .widget-title.sage-bar {
+      background-color: #4d7c5b;
+      border-bottom-color: #33573e;
+    }
+
+    .widget-title.lilac-bar {
+      background-color: #9b67bd;
+      color: #ffffff;
+      border-bottom-color: #6f428c;
+    }
+
+    .avatar-frame {
+      text-align: center;
+      background-color: #f6effc;
+      border: 2px dashed #b488d4;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .avatar-frame img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border: 2px solid #672f85;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .mini-quote {
+      font-style: italic;
+      font-size: 12px;
+      color: #5b3f78;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      font-weight: bold;
+      background-color: #f2e8fc;
+      color: #562670;
+      border: 1px solid #b88fd9;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Compact table para sa Quick Info sa left sidebar */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .info-table th,
+    .info-table td {
+      border: 1px solid #d9c2eb;
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table th {
+      background-color: #f4ebfc;
+      color: #562670;
+      width: 38%;
+    }
+
+    .info-table tr:nth-child(even) td {
+      background-color: #fcf9ff;
+    }
+
+    .section-heading {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #562670;
+      border-bottom: 2px dotted #cfaee8;
+      padding-bottom: 4px;
+    }
+
+    .callout-note {
+      background-color: #f3fbf5;
+      border-left: 4px solid #4d7c5b;
+      border-top: 1px solid #cce3d2;
+      border-right: 1px solid #cce3d2;
+      border-bottom: 1px solid #cce3d2;
+      padding: 8px 10px;
+      font-size: 13px;
+      margin-top: 8px;
+      color: #2f4d38;
+    }
+
+    .spotlight-banner {
+      background-color: #562670;
+      color: #ffffff;
+      border: 2px solid #37134b;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+    }
+
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 2-column thumbnail grid sa right sidebar para sa 6 keepsake photos */
+    .keepsake-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .keepsake-item {
+      background-color: #faf4ff;
+      border: 1px solid #d4b8ea;
+      padding: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #562670;
+    }
+
+    .keepsake-item img {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 4px;
+      border: 1px solid #b78fd6;
+    }
+
+    .room-footer {
+      margin-top: 16px;
+      padding: 10px 12px;
+      background-color: #e6d6f5;
+      border: 2px solid #9d70be;
+      text-align: center;
+      font-size: 12.5px;
+      color: #4a3363;
+    }
+
+    /* Tablet view (<= 900px): nagiging 2 columns muna bago mag-single column sa phone */
+    @media (max-width: 900px) {
+      .room-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* Pina-span ko yung center main column across both columns sa tablet para di makitid yung text */
+      .col-main {
+        grid-column: 1 / -1;
+        order: -1; /* Nasa itaas pa rin yung pinaka-content bago yung side widgets sa tablet */
+      }
+    }
+
+    /* Mobile view (<= 600px): isang column na pababa lahat para madaling i-scroll sa phone */
+    @media (max-width: 600px) {
+      .room-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .col-main {
+        grid-column: auto;
+        order: 0;
+      }
+
+      .room-banner h1 {
+        font-size: 22px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Responsive navbar: nag-eexpand sa lg (>=992px), nagiging hamburger button sa mas maliit na screen -->
-  <nav class="navbar navbar-expand-lg bg-lavender-soft border-bottom border-2" style="border-color: #d6c2e8 !important;">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-plum" href="#">
-        ૮₍ ˶•⤙• ˶₎ა Clem's Space | 💜 A slice of my life
-      </a>
+  <!-- Outer frame ng buong personal room ko -->
+  <div class="room-shell">
 
-      <!-- data-bs-toggle & data-bs-target yung nagbubukas/nagsasara ng #clemNav pag mobile view -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clemNav" aria-controls="clemNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <!-- Anchor links (#about, #info, etc.) para diretso jump sa section IDs sa baba -->
-      <div class="collapse navbar-collapse justify-content-end" id="clemNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#info">Quick Info</a></li>
-          <li class="nav-item"><a class="nav-link" href="#it-exp">IT Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
-          <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
-          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
-        </ul>
+    <!-- Top header banner: title, cozy welcome line, at live status badge -->
+    <header class="room-banner">
+      <div>
+        <h1>૮₍ ˶•⤙• ˶₎ა Clem's Room</h1>
+        <p class="room-tagline">✧*̥˚ (✿◕‿◕) WELCOME TO MY COZY LITTLE CORNER OF THE WEB! (｡♥‿♥｡) ˚*̥✧</p>
       </div>
-    </div>
-  </nav>
-
-  <!-- Main centered Bootstrap container na may vertical margin (my-4) -->
-  <div class="container my-4">
-
-    <!-- Top header row: flex-wrap para di magsiksikan pag lumiit yung screen -->
-    <header class="mb-3">
-      <div class="d-flex flex-wrap justify-content-between align-items-center">
-        <div>
-          <h1 class="fw-bold text-plum mb-0">Profile ni Clem 💜</h1>
-          <p class="mb-0 text-muted small">✧*̥˚ (✿◕‿◕) WELCOME TO MY COZY LITTLE CORNER OF THE WEB! (｡♥‿♥｡) ˚*̥✧</p>
-        </div>
-        <div class="mt-2 mt-md-0">
-          <!-- rounded-pill + bg-success para magmukhang live status pill -->
-          <span class="badge rounded-pill bg-success px-3 py-2">● ONLINE &amp; CODING</span>
-        </div>
-      </div>
+      <div class="status-pill">● ONLINE &amp; CODING</div>
     </header>
 
-    <!-- ROW 1: 2 equal columns on medium screens up (col-md-6 = 6 out of 12 Bootstrap grid columns each) -->
-    <!-- g-0 removes gutter spacing sa pagitan ng columns kasi dikit silang card sa loob ng rounded wrapper -->
-    <div class="row g-0 shadow-sm rounded overflow-hidden mb-3 border" style="border-color: #bda0d8 !important;">
-      
-      <!-- Column 1 of 2: Avatar, intro tagline, badges, at About Me -->
-      <div id="about" class="col-md-6 p-4 bg-lavender-soft">
-        <small class="fw-bold opacity-75">1 of 2</small>
+    <!-- Quick navigation bar na may internal jump links (#...) para di na kailangang mag-scroll nang malayo -->
+    <nav class="top-nav" aria-label="Room navigation">
+      <span><strong>💜 A slice of my life</strong></span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#it-exp">IT Exp</a>
+        <a href="#interests">Interests</a>
+        <a href="#goals">Goals</a>
+        <a href="#gallery">Keepsakes</a>
+        <a href="https://apc.edu.ph" target="_blank" rel="noopener noreferrer">APC ↗</a>
+      </div>
+    </nav>
 
-        <!-- Nag-stack sa mobile (flex-column) tapos nagiging side-by-side sa sm+ (flex-sm-row) -->
-        <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3 mt-2 mb-3">
-          <img 
-            src="https://as-prod.asyncgw.teams.microsoft.com/v1/52be4e6c-e5e3-453c-9743-1f4b4fd558a7/objects/0-ea-d11-f6905d8af805b811f67f9df498731c31/views/imgpsh_fullsize" 
-            alt="Samantha Erin B. Aquino (Clem) Avatar" 
-            width="130" 
-            height="130" 
-            class="rounded-circle border border-3 border-white shadow-sm object-fit-cover flex-shrink-0"
-          >
-          <div class="text-center text-sm-start">
-            <h2 class="fw-bold text-plum mb-1">Hi there! &lt;3</h2>
-            <p class="mb-1">I am <strong>Samantha Erin B. Aquino</strong>, and I go by the nickname <strong>Clem</strong>. Feel free to look around~</p>
-            <p class="fst-italic small mb-2">"im coding games &amp; studying IT!"</p>
-            <div class="d-flex flex-wrap justify-content-center justify-content-sm-start gap-1">
-              <span class="badge badge-lavender">★ STEM GIRL</span>
-              <span class="badge badge-lavender">🦋 MAACKII</span>
-              <span class="badge badge-lavender">🎮 GAMER</span>
+    <!-- Main 3-column room grid (Left sidebar | Center main | Right sidebar) -->
+    <div class="room-layout">
+
+      <!-- LEFT COLUMN: Profile avatar, tagline, badges, at Quick Info table -->
+      <aside class="col-stack">
+
+        <!-- Avatar & vibe card -->
+        <section class="widget-box">
+          <div class="widget-title">
+            <span>Clem's Corner</span>
+            <span>💜</span>
+          </div>
+          <div class="avatar-frame">
+            <img
+              src="https://as-prod.asyncgw.teams.microsoft.com/v1/52be4e6c-e5e3-453c-9743-1f4b4fd558a7/objects/0-ea-d11-f6905d8af805b811f67f9df498731c31/views/imgpsh_fullsize"
+              alt="Samantha Erin B. Aquino (Clem) Avatar"
+            >
+            <strong>Samantha Erin B. Aquino</strong>
+          </div>
+          <p class="mini-quote">"im coding games &amp; studying IT!"</p>
+          <div class="tag-row">
+            <span class="mini-tag">★ STEM GIRL</span>
+            <span class="mini-tag">🦋 MAACKII</span>
+            <span class="mini-tag">🎮 GAMER</span>
+          </div>
+        </section>
+
+        <!-- Quick info table para mabilis makita yung basic details ko -->
+        <section class="widget-box">
+          <div class="widget-title sage-bar">
+            <span>Quick Info</span>
+            <span>♡</span>
+          </div>
+          <table class="info-table">
+            <tr>
+              <th>Nickname</th>
+              <td>Clem 💜</td>
+            </tr>
+            <tr>
+              <th>Major</th>
+              <td>2nd Year BSIT</td>
+            </tr>
+            <tr>
+              <th>Age</th>
+              <td>19 Years Old</td>
+            </tr>
+            <tr>
+              <th>Birthday</th>
+              <td>Sept. 13, 2007</td>
+            </tr>
+            <tr>
+              <th>Address</th>
+              <td>Las Piñas, Metro Manila</td>
+            </tr>
+            <tr>
+              <th>Location</th>
+              <td>Philippines 🇵🇭</td>
+            </tr>
+            <tr>
+              <th>Contact</th>
+              <td>0955 903 9902</td>
+            </tr>
+            <tr>
+              <th>College</th>
+              <td>Asia Pacific College</td>
+            </tr>
+            <tr>
+              <th>Status</th>
+              <td>Scholar (3 Grants) ✨</td>
+            </tr>
+            <tr>
+              <th>Fav Bug</th>
+              <td><em>Papilio maackii</em> 🦋</td>
+            </tr>
+          </table>
+        </section>
+
+      </aside>
+
+      <!-- CENTER COLUMN: About Me, IT Experience, at Goals & STEM advocacy -->
+      <main class="col-stack col-main">
+
+        <!-- About Me section -->
+        <section id="about" class="widget-box">
+          <div class="widget-title lilac-bar">
+            <span>Welcome, Web Traveler! (｡♥‿♥｡)</span>
+            <span>✦</span>
+          </div>
+          <h2 class="section-heading">About Me</h2>
+          <p>
+            Hi there! I am <strong>Samantha Erin B. Aquino</strong>, and I go by the nickname <strong>Clem</strong>. I am a 2nd-year <strong>Bachelor of Science in Information Technology (BSIT)</strong> student currently studying at <strong>Asia Pacific College (APC)</strong> (3 Humabon Place, Magallanes Village, Makati City, Metro Manila).
+          </p>
+          <p>
+            I am honored to hold <strong>3 scholarships</strong> that actively support my studies at APC, a recognized Center of Excellence in IT. I chose IT because technology evolves so fast every single day, and I want to keep learning how to build useful, thoughtful software.
+          </p>
+        </section>
+
+        <!-- IT Experience & technical journey -->
+        <section id="it-exp" class="widget-box">
+          <div class="widget-title">
+            <span>₍ᐢ. ̫.ᐢ₎ IT Experience &amp; Journey</span>
+            <span>⌨️</span>
+          </div>
+          <h2 class="section-heading">What I've Been Working On</h2>
+          <ul class="clean-list" style="font-size: 13.5px;">
+            <li><strong>Mini Hackathons &amp; Orgs:</strong> Active involvement and mini hackathons with <strong>JPCS-APC</strong> and <strong>AWS</strong> student communities.</li>
+            <li><strong>Database Administration:</strong> Hands-on work managing student and organizational officer databases.</li>
+            <li><strong>Game Programming (DASTRUC Finals):</strong> Collaborated with teammates to design and code an interactive game applying Data Structures and Algorithms.</li>
+            <li><strong>UI/UX Design:</strong> Prototyping clean, intuitive interfaces for web applications.</li>
+          </ul>
+
+          <!-- Sage green callout box para sa paborito kong realization about debugging -->
+          <div class="callout-note">
+            💡 <em>"For me, writing or generating code is the straightforward part — <strong>efficient debugging</strong> is the real art and challenge. My aspiration is to shift from simply decorating a webpage to making it think algorithmically, solving bugs with confidence and bringing fun, impactful software to life!"</em>
+          </div>
+        </section>
+
+        <!-- Goals & breaking stereotypes in STEM -->
+        <section id="goals" class="widget-box">
+          <div class="widget-title sage-bar">
+            <span>( *ฅ́˘ฅ̀*) Goals &amp; Big Dreams</span>
+            <span>🌠</span>
+          </div>
+          <h2 class="section-heading">Where I'm Heading</h2>
+          <ol class="clean-list" style="font-size: 13.5px;">
+            <li>Graduate as a <strong>Summa Cum Laude</strong> from Asia Pacific College through consistent hard work.</li>
+            <li>Build an honest, peaceful, comfortable, and fulfilling life and career.</li>
+            <li>Travel the world and explore new countries with my family in the future. 🗺️</li>
+          </ol>
+
+          <!-- High-contrast deep plum card para mag-stand out yung advocacy statement -->
+          <div class="spotlight-banner">
+            <strong>🎀 BREAKING STEREOTYPES IN TECH:</strong><br>
+            "Honestly speaking, my dream is to break stereotypes and prove that women can truly excel and lead in the male-dominated field of STEM. As a future IT graduate, I want to show that gender has no bearing on technical capability and inspire the next generation of young girls to pursue their passions in tech without hesitation."
+          </div>
+        </section>
+
+      </main>
+
+      <!-- RIGHT COLUMN: Hobbies & Interests + Keepsakes Gallery -->
+      <aside class="col-stack">
+
+        <!-- Hobbies & curiosities -->
+        <section id="interests" class="widget-box">
+          <div class="widget-title">
+            <span>૮₍´｡ᵔ ꈊ ᵔ｡₎ა Interests</span>
+            <span>🎮</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Soulslike Gaming:</strong> Boss fights in <em>Elden Ring</em> &amp; <em>Dark Souls</em>.</li>
+            <li><strong>Taxidermy Butterflies:</strong> Collecting swallowtails, especially the iridescent <em>Papilio maackii</em> (Alpine Black Swallowtail) 🦋✨.</li>
+            <li><strong>History &amp; Maps:</strong> World history, geography, geopolitics, and cultural maps.</li>
+            <li><strong>Pet Mom:</strong> Hanging out and pampering my cats.</li>
+            <li><strong>Brain Teasers:</strong> Solving Rubik's cubes and logic puzzles.</li>
+          </ul>
+        </section>
+
+        <!-- Keepsakes / gallery grid -->
+        <section id="gallery" class="widget-box">
+          <div class="widget-title lilac-bar">
+            <span>Keepsakes</span>
+            <span>📷</span>
+          </div>
+          <div class="keepsake-grid">
+            <div class="keepsake-item">
+              <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize" alt="Butterflies">
+              <span>🦋 Butterflies</span>
+            </div>
+            <div class="keepsake-item">
+              <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize" alt="My BFF Liz">
+              <span>🌸 My BFF Liz</span>
+            </div>
+            <div class="keepsake-item">
+              <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize" alt="Reze Arc the Movie">
+              <span>💻 Reze Arc</span>
+            </div>
+            <div class="keepsake-item">
+              <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-f7accd7e0baf8d59b27fa91ddb085ed4/views/imgpsh_fullsize" alt="My Kitten Vani">
+              <span>🐱 Vani</span>
+            </div>
+            <div class="keepsake-item">
+              <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d12-43f02e4478baa463ca5637ac223a5d71/views/imgpsh_fullsize" alt="Fem Draco Cosplay">
+              <span>🎮 Cosplay</span>
+            </div>
+            <div class="keepsake-item">
+              <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d8-89f7f57625da47cc89d27fa4cf01deb9/views/imgpsh_fullsize" alt="My Cat Patches">
+              <span>🐱 Patches</span>
             </div>
           </div>
-        </div>
+        </section>
 
-        <h3 class="h4 fw-bold text-plum mt-3">About Me (｡♥‿♥｡)</h3>
-        <p class="small mb-2">
-          I am currently a 2nd-year <strong>Bachelor of Science in Information Technology (BSIT)</strong> student at <strong>Asia Pacific College (APC)</strong>, recognized as a Center of Excellence in IT. I am honored to hold <strong>3 scholarships</strong> supporting my academic journey! 🎓✨
-        </p>
-        <p class="small mb-0">
-          <strong>Why BSIT?</strong> I chose IT because technology evolves rapidly every day, and I want to build impactful software while breaking gender stereotypes in STEM.
-        </p>
-      </div>
-
-      <!-- Column 2 of 2: Education, personal info sub-grid, at debugging quote -->
-      <div id="info" class="col-md-6 p-4 bg-plum-dark">
-        <small class="fw-bold opacity-75">2 of 2</small>
-        <h2 class="fw-bold mt-2 mb-3">Education &amp; Quick Info ♡</h2>
-        
-        <ul class="mb-3">
-          <li>
-            <strong>Asia Pacific College</strong> (3 Humabon Place, Magallanes, Makati)
-            <ul>
-              <li>Bachelor of Science in Information Technology (2nd Year)</li>
-              <li>Status: Scholar (3 Grants) ✨</li>
-            </ul>
-          </li>
-        </ul>
-
-        <h3 class="h5 fw-bold mt-3">Personal Details ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</h3>
-        <!-- Nested row (2 cols sa sm+) para hati sa dalawang listahan yung personal details -->
-        <div class="row small g-2 mt-1">
-          <div class="col-sm-6">
-            <ul class="mb-0">
-              <li><strong>Age:</strong> 19 Years Old</li>
-              <li><strong>Birthday:</strong> Sept. 13, 2007</li>
-              <li><strong>Address:</strong> Las Piñas, Metro Manila</li>
-            </ul>
-          </div>
-          <div class="col-sm-6">
-            <ul class="mb-0">
-              <li><strong>Contact:</strong> 0955 903 9902</li>
-              <li><strong>Favorite Bug:</strong> <em>Papilio maackii</em> 🦋</li>
-              <li><strong>School Site:</strong> <a href="https://apc.edu.ph" target="_blank" rel="noopener noreferrer" class="text-warning">apc.edu.ph ↗</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Translucent white overlay box sa ibabaw ng dark plum card -->
-        <div class="mt-3 p-2 rounded" style="background-color: rgba(255,255,255,0.12);">
-          <p class="small mb-0 fst-italic">
-            💡 "Writing code is the straightforward part — <strong>efficient debugging</strong> is the real art. My goal is to make webpages think algorithmically!"
-          </p>
-        </div>
-      </div>
+      </aside>
 
     </div>
 
-    <!--
-      ROW 2: 4 columns sa large screen (col-lg-3 = 3 x 4 = 12 cols),
-      pero nagiging 2x2 grid sa medium screen (col-md-6) para di sobrang siksikan
-    -->
-    <div class="row g-0 shadow-sm rounded overflow-hidden border" style="border-color: #bda0d8 !important;">
-      
-      <!-- Column 1 of 4: IT Experience -->
-      <div id="it-exp" class="col-md-6 col-lg-3 p-3 bg-lavender-soft border-end" style="border-color: #d6c2e8 !important;">
-        <small class="fw-bold opacity-75">1 of 4</small>
-        <h3 class="h4 fw-bold text-plum mt-1 mb-3">IT Experience</h3>
-        <ul class="small ps-3 mb-0">
-          <li class="mb-2"><strong>Mini Hackathons &amp; Orgs:</strong> Active member &amp; participant in <strong>JPCS-APC</strong> and <strong>AWS</strong> student groups.</li>
-          <li class="mb-2"><strong>Database Admin:</strong> Managing student and organizational officer databases.</li>
-          <li class="mb-2"><strong>Game Programming:</strong> Built an interactive game applying Data Structures &amp; Algorithms (DASTRUC Finals).</li>
-          <li><strong>UI/UX Design:</strong> Prototyping intuitive interfaces for modern web apps.</li>
-        </ul>
-      </div>
-
-      <!-- Column 2 of 4: Hobbies & Interests -->
-      <div id="interests" class="col-md-6 col-lg-3 p-3 bg-plum-dark border-end" style="border-color: #7b4b94 !important;">
-        <small class="fw-bold opacity-75">2 of 4</small>
-        <h3 class="h4 fw-bold mt-1 mb-3">Hobbies &amp; Interests</h3>
-        <ul class="small ps-3 mb-0">
-          <li class="mb-2"><strong>Soulslike Gaming:</strong> Conquering bosses in <em>Elden Ring</em> &amp; <em>Dark Souls</em>.</li>
-          <li class="mb-2"><strong>Taxidermy Butterflies:</strong> Collecting swallowtails, especially <em>Papilio maackii</em>.</li>
-          <li class="mb-2"><strong>Knowledge &amp; Maps:</strong> World history, geography, &amp; geopolitics.</li>
-          <li class="mb-2"><strong>Pet Mom:</strong> Pampering my darling cats.</li>
-          <li><strong>Brain Teasers:</strong> Rubik's cubes &amp; logic puzzles.</li>
-        </ul>
-      </div>
-
-      <!-- Column 3 of 4: Goals in Life -->
-      <div id="goals" class="col-md-6 col-lg-3 p-3 bg-lavender-soft border-end" style="border-color: #d6c2e8 !important;">
-        <small class="fw-bold opacity-75">3 of 4</small>
-        <h3 class="h4 fw-bold text-plum mt-1 mb-2">Goals in Life</h3>
-        <p class="small mb-2">My dreams and advocacy:</p>
-        <ol class="small ps-3 mb-2">
-          <li class="mb-1">Graduate as <strong>Summa Cum Laude</strong> at Asia Pacific College;</li>
-          <li class="mb-1">Build an honest, peaceful, and fulfilling career in tech;</li>
-          <li class="mb-1">Travel the world and explore new countries with my family;</li>
-          <li><strong>Break stereotypes</strong> and inspire young girls to lead in STEM.</li>
-        </ol>
-      </div>
-
-      <!-- Column 4 of 4: Keepsakes gallery (3 photos per row using col-4 = 2 rows of 3) -->
-      <div id="gallery" class="col-md-6 col-lg-3 p-3 bg-plum-dark">
-        <small class="fw-bold opacity-75">4 of 4</small>
-        <h3 class="h4 fw-bold mt-1 mb-2">Keepsakes 📷</h3>
-        <div class="row g-2 text-center">
-          <div class="col-4">
-            <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize" alt="Butterflies" class="gallery-img">
-            <small class="d-block mt-1" style="font-size: 0.7rem;">🦋 Butterflies</small>
-          </div>
-          <div class="col-4">
-            <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize" alt="My BFF Liz" class="gallery-img">
-            <small class="d-block mt-1" style="font-size: 0.7rem;">🌸 BFF Liz</small>
-          </div>
-          <div class="col-4">
-            <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize" alt="Reze Arc" class="gallery-img">
-            <small class="d-block mt-1" style="font-size: 0.7rem;">💻 Reze Arc</small>
-          </div>
-          <div class="col-4">
-            <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-f7accd7e0baf8d59b27fa91ddb085ed4/views/imgpsh_fullsize" alt="Kitten Vani" class="gallery-img">
-            <small class="d-block mt-1" style="font-size: 0.7rem;">🐱 Vani</small>
-          </div>
-          <div class="col-4">
-            <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d12-43f02e4478baa463ca5637ac223a5d71/views/imgpsh_fullsize" alt="Fem Draco Cosplay" class="gallery-img">
-            <small class="d-block mt-1" style="font-size: 0.7rem;">🎮 Cosplay</small>
-          </div>
-          <div class="col-4">
-            <img src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d8-89f7f57625da47cc89d27fa4cf01deb9/views/imgpsh_fullsize" alt="Cat Patches" class="gallery-img">
-            <small class="d-block mt-1" style="font-size: 0.7rem;">🐱 Patches</small>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Footer credits -->
-    <footer class="text-center mt-4 pt-3 border-top" style="border-color: #d6c2e8 !important;">
-      <p class="mb-1 text-plum">˙ᵕ˙ ┈┈┈ ૮₍ ˶•⤙• ˶₎ა ┈┈┈ ˙ᵕ˙</p>
-      <p class="mb-1">Nice meeting u! Once again, I'm 💜 <strong>Samantha Erin B. Aquino (Clem)</strong> &bull; Asia Pacific College BSIT</p>
-      <p class="small text-muted">WEBPROG &bull; Bootstrap 5 Profile Update</p>
+    <!-- Simple cozy sign-off footer -->
+    <footer class="room-footer">
+      <div>˙ᵕ˙ ┈┈┈ ૮₍ ˶•⤙• ˶₎ა ┈┈┈ ˙ᵕ˙</div>
+      <div>Nice meeting u! I'm 💜 <strong>Samantha Erin B. Aquino (Clem)</strong> &bull; BSIT @ Asia Pacific College</div>
     </footer>
 
   </div>
