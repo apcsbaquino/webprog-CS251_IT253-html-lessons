@@ -1,333 +1,1270 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Nice to meet you! &lt;3</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clem's Little Corner ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Yomogi&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<style>
+:root {
+    --pink: #f4c8d9;
+    --pink-dark: #d98eae;
+    --pink-light: #fff0f5;
+    --green: #dce8b9;
+    --green-dark: #9eae72;
+    --cream: #fffdf0;
+    --ink: #665b52;
+    --muted: #988a80;
+    --line: #c7c99d;
+    --panel: rgba(255,253,240,.96);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--ink);
+    background: #f8e5ed;
+    background-image:
+        radial-gradient(#ffffff 1px, transparent 1px),
+        linear-gradient(135deg, #f8e5ed, #edf0d8);
+    background-size: 16px 16px, 100% 100%;
+    transition: .3s;
+}
+
+body.dark {
+    --pink: #674d65;
+    --pink-dark: #d69ab9;
+    --pink-light: #49394b;
+    --green: #526344;
+    --green-dark: #a5b781;
+    --cream: #282c27;
+    --ink: #f4e9e7;
+    --muted: #c3b4b0;
+    --line: #74805c;
+    --panel: #2b2f27;
+    background: #282c31;
+}
+
+a {
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.site {
+    width: min(1160px, 96%);
+    margin: 24px auto;
+    padding: 10px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    outline: 5px solid #ffffff55;
+    box-shadow: 0 8px 28px #765b5b20;
+}
+
+/* HEADER */
+
+.banner {
+    min-height: 145px;
+    display: flex;
+    align-items: end;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background:
+        linear-gradient(#f4c8d955, #dce8b955),
+        url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85")
+        center 45% / cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::after {
+    content: "✿ ୨୧ ✿ ୨୧ ✿ ୨୧ ✿";
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    color: white;
+    font-size: 20px;
+    letter-spacing: 5px;
+    animation: float 4s ease-in-out infinite alternate;
+}
+
+.banner h1 {
+    font-family: 'Yomogi', cursive;
+    color: white;
+    font-size: clamp(30px, 5vw, 48px);
+    text-shadow: 2px 3px 0 #a87991;
+}
+
+.banner p {
+    color: white;
+    font-size: 12px;
+    text-shadow: 1px 2px 3px #665b52;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    background: var(--green);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    position: sticky;
+    top: 5px;
+    z-index: 10;
+}
+
+.brand {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.nav-links a, .theme-btn {
+    text-decoration: none;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-links a:hover, .theme-btn:hover {
+    background: var(--pink);
+    transform: translateY(-2px);
+}
+
+.theme-btn {
+    color: var(--ink);
+    background: var(--pink-light);
+}
+
+/* MAIN GRID */
+
+.layout {
+    display: grid;
+    grid-template-columns: .85fr 2fr .9fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 13px;
+    box-shadow: 3px 4px 0 #b9999920;
+}
+
+.panel h2, .panel h3 {
+    color: var(--pink-dark);
+    font-family: 'Yomogi', cursive;
+    margin-bottom: 10px;
+}
+
+.panel h2 {
+    font-size: 24px;
+}
+
+.panel h3 {
+    font-size: 19px;
+}
+
+/* PROFILE */
+
+.profile {
+    text-align: center;
+}
+
+.avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 5px solid #f4d4df;
+    outline: 1px solid var(--pink-dark);
+}
+
+.profile h2 {
+    margin: 10px 0 3px;
+    color: var(--ink);
+}
+
+.status {
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.tag {
+    padding: 5px 8px;
+    background: var(--pink-light);
+    border: 1px dashed var(--pink-dark);
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.profile ul {
+    list-style: none;
+    text-align: left;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* WELCOME */
+
+.welcome {
+    text-align: center;
+    padding: 22px;
+}
+
+.welcome h2 {
+    font-size: 34px;
+}
+
+.welcome p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.welcome-art {
+    font-size: 38px;
+    margin: 12px;
+    animation: bob 3s infinite ease-in-out;
+}
+
+.visitor {
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    font-size: 11px;
+    color: var(--pink-dark);
+}
+
+/* SIDE LINKS */
+
+.side-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.side-links a {
+    text-decoration: none;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--green), var(--cream));
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.side-links a:hover {
+    padding-left: 16px;
+    background: var(--pink-light);
+}
+
+/* CONTENT CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 12px;
+}
+
+.card h3 {
+    font-size: 17px;
+}
+
+.card p, .card li {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.card ul {
+    padding-left: 17px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.quote {
+    margin-top: 12px;
+    padding: 14px;
+    background: var(--pink-light);
+    border: 1px dashed var(--pink-dark);
+    border-radius: 5px;
+    text-align: center;
+    font-family: 'Yomogi', cursive;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* GALLERY */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.filters button {
+    background: var(--green);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 6px 10px;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.filters button.active {
+    background: var(--pink);
+    border-color: var(--pink-dark);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.gallery-item {
+    border: 1px solid var(--line);
+    background: var(--cream);
+    padding: 6px;
+    border-radius: 4px;
+    transition: .2s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 5px 12px #9d829333;
+}
+
+.gallery-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item span {
+    display: block;
+    padding: 6px 2px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* GUESTBOOK */
+
+.guest-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.guest-form input, .guest-form textarea {
+    width: 100%;
+    padding: 9px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.guest-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.guest-form button {
+    padding: 9px;
+    background: var(--pink);
+    color: var(--ink);
+    border: 1px solid var(--pink-dark);
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.guest-entry {
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.guest-entry strong {
+    color: var(--pink-dark);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 12px;
+    padding: 18px;
+    text-align: center;
+    background: var(--green);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer a {
+    color: var(--pink-dark);
+}
+
+/* PHOTO MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: #302634bb;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--panel);
+    border: 2px solid var(--pink-dark);
+    border-radius: 7px;
+    padding: 15px;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+.modal-content button {
+    padding: 8px 18px;
+    background: var(--green);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink);
+}
+
+/* ANIMATIONS */
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes float {
+    from { transform: translateX(0); }
+    to { transform: translateX(-15px); }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    color: #d98eae;
+    animation: rise 7s linear infinite;
+    z-index: 20;
+}
+
+@keyframes rise {
+    0% { transform: translateY(10vh); opacity: 0; }
+    20% { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(150deg); opacity: 0; }
+}
+
+.fade-enter-active, .fade-leave-active {
+    transition: .2s;
+}
+
+.fade-enter-from, .fade-leave-to {
+    opacity: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .right-column {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        position: static;
+        flex-direction: column;
+    }
+
+    .left-column, .right-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 390px) {
+    .left-column, .right-column {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
-<!-- light lavender palette lang no css:( -->
-<body bgcolor="#f5f0fa" text="#4a3b5c" link="#7b4b94" vlink="#5d3570" alink="#a855f7">
-<center>
 
-  <!-- nav bar / anchors lang muna para mabilis scroll -->
-  <nav>
-    <p><font color="#7b4b94"><b>૮₍ ˶•⤙• ˶₎ა Clem's Space | 💜 A slice of my life</b></font></p>
-    <p>
-      <b>
-        <a href="#about">About</a> |
-        <a href="#it-exp">IT Experience</a> |
-        <a href="#interests">Interests</a> |
-        <a href="#goals">Goals</a> |
-        <a href="#gallery">Gallery</a>
-      </b>
-    </p>
-  </nav>
+<body>
+<div id="app">
+<div class="site">
 
-  <hr width="80%" color="#d6c2e8">
+    <header class="banner">
+        <div>
+            <h1>Clem's Little Corner ♡</h1>
+            <p>a tiny collection of things that make me, me ✧</p>
+        </div>
+    </header>
 
-  <!-- cute welcome banner divider -->
-  <p><font color="#6f3d8a">✧*̥˚ (✿◕‿◕) WELCOME TO MY COZY LITTLE CORNER OF THE WEB! (｡♥‿♥｡) ˚*̥✧</font></p>
+    <nav>
+        <div class="brand">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა Clem's Space</div>
 
-  <hr width="80%" color="#d6c2e8">
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#it-exp">IT Life</a>
+            <a href="#interests">Interests</a>
+            <a href="#goals">Dreams</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#guestbook">Guestbook</a>
+        </div>
 
-  <header>
-    <p><font color="#a47bb8">୨୧ ┈┈┈┈┈┈┈┈┈ (*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ ┈┈┈┈┈┈┈┈┈ ୨୧</font></p>
-    <h1><font color="#662d82">Clem’s Personal Profile Web page</font></h1>
-    <p><strong><font color="#83529b">Nice to meet you! &lt;3 • BS Information Technology Student</font></strong></p>
-  </header>
+        <button class="theme-btn" @click="toggleTheme">
+            {{ darkMode ? '☀️ Light' : '🌙 Night' }}
+        </button>
+    </nav>
 
-  <hr width="80%" color="#d6c2e8">
+    <main class="layout">
 
-  <main>
-    
-    <!-- pfp and status section -->
-    <section>
-      <h2><font color="#662d82">(｡&gt;﹏&lt;｡) Profile Pic ✧*̥˚</font></h2>
-      <p>🪻 ❀ ✿ 💜 ✿ ❀ 🪻</p>
-      
-      <!-- table wrapper para maging neat yung border ng avatar kahit pure html -->
-      <table border="3" bordercolor="#c4a5dc" cellpadding="6" bgcolor="#ffffff">
-        <tr>
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/52be4e6c-e5e3-453c-9743-1f4b4fd558a7/objects/0-ea-d11-f6905d8af805b811f67f9df498731c31/views/imgpsh_fullsize" 
-              alt="Samantha Erin B. Aquino (Clem) Avatar" 
-              width="180" 
-              height="180"
-            >
-          </td>
-        </tr>
-      </table>
+        <!-- LEFT COLUMN -->
 
-      <p><strong>Status:</strong> <font color="#2e7d32">●</font> <b>ONLINE &amp; CODING</b></p>
-      <h3><font color="#662d82">Samantha Erin B. Aquino</font></h3>
-      <p><em><font color="#7a558f">"im coding games &amp; studying IT!"</font></em></p>
-      <p><b><font color="#5e2b7a">[★ STEM GIRL] [🦋 MAACKII] [🎮 GAMER]</font></b></p>
-      <p><b><font color="#5e2b7a">💜 Age: 19 Years Old</font></b></p>
-      <p><b><font color="#5e2b7a">💜 Address: Las Pinas, Metro Manila</font></b></p>
-      <p><b><font color="#5e2b7a">💜 Contact No.: 0955 903 9902</font></b></p>
-      <p><b><font color="#5e2b7a">💜 Birthday: Sept. 13, 2007</font></b></p>
+        <aside class="column left-column">
 
+            <section class="panel profile">
+                <img class="avatar"
+                src="https://as-prod.asyncgw.teams.microsoft.com/v1/52be4e6c-e5e3-453c-9743-1f4b4fd558a7/objects/0-ea-d11-f6905d8af805b811f67f9df498731c31/views/imgpsh_fullsize"
+                alt="Clem's profile picture">
 
-    </section>
+                <h2>Samantha Erin B. Aquino</h2>
+                <div class="status">● ONLINE & CODING</div>
 
-    <hr width="80%" color="#d6c2e8">
+                <div class="tags">
+                    <span class="tag">★ STEM GIRL</span>
+                    <span class="tag">🦋 MAACKII</span>
+                    <span class="tag">🎮 GAMER</span>
+                </div>
 
-    <!-- quick facts: alternating row colors para di flat tingnan -->
-    <section>
-      <h2><font color="#662d82">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა Quick Info ♡</font></h2>
-      <table border="2" bordercolor="#bda0d8" cellpadding="8" cellspacing="0" bgcolor="#ffffff" summary="Quick facts about Clem" width="450">
-        <tr bgcolor="#e9def2">
-          <th align="center"><font color="#5e2b7a">Nickname</font></th>
-          <td align="center">Clem 💜</td>
-        </tr>
-        <tr>
-          <th align="center" bgcolor="#f5effa"><font color="#5e2b7a">Major</font></th>
-          <td align="center">2nd Year BSIT</td>
-        </tr>
-        <tr bgcolor="#e9def2">
-          <th align="center"><font color="#5e2b7a">Location</font></th>
-          <td align="center">Philippines 🇵🇭</td>
-        </tr>
-        <tr>
-          <th align="center" bgcolor="#f5effa"><font color="#5e2b7a">College</font></th>
-          <td align="center">Asia Pacific College</td>
-        </tr>
-        <tr bgcolor="#e9def2">
-          <th align="center"><font color="#5e2b7a">Status</font></th>
-          <td align="center">Scholar (3 Grants) ✨</td>
-        </tr>
-        <tr>
-          <th align="center" bgcolor="#f5effa"><font color="#5e2b7a">Favorite Bug</font></th>
-          <td align="center">Papilio maackii 🦋</td>
-        </tr>
-      </table>
-    </section>
+                <ul>
+                    <li>♡ Nickname: Clem</li>
+                    <li>♡ Course: BSIT</li>
+                    <li>♡ Year: 2nd Year</li>
+                    <li>♡ College: APC</li>
+                    <li>♡ Location: Philippines 🇵🇭</li>
+                    <li>♡ Birthday: September 13</li>
+                </ul>
 
-    <hr width="80%" color="#d6c2e8">
+                <p style="font-size:11px;margin-top:10px">
+                    "im coding games & studying IT!"
+                </p>
 
-    <!-- internal jumps / jump links -->
-    <section>
-      <h2><font color="#662d82">(づ๑•ᴗ•๑)づ Links &amp; Jump ✦</font></h2>
-      <p>
-        💜 <a href="#about">Jump to About Me</a><br>
-        💜 <a href="#it-exp">View IT Experience &amp; Orgs</a><br>
-        💜 <a href="#interests">Hobbies, Games &amp; Cats</a><br>
-        💜 <a href="#goals">Life Dreams &amp; Women in STEM</a><br>
-        💜 <a href="#gallery">Check Picture Gallery (6 Photos)</a><br>
-        💜 <a href="https://apc.edu.ph" target="_blank" rel="noopener noreferrer">Visit Asia Pacific College ↗</a>
-      </p>
-    </section>
+                <p style="font-size:22px;margin-top:8px">
+                    🪻 ✿ 🦋 ✿ 🪻
+                </p>
+            </section>
 
-    <hr width="80%" color="#d6c2e8">
+            <section class="panel">
+                <h3>✧ quick links ✧</h3>
+                <div class="side-links">
+                    <a href="#about">♡ About me</a>
+                    <a href="#it-exp">⌨️ IT experience</a>
+                    <a href="#interests">🎮 Interests</a>
+                    <a href="#goals">🌠 Dreams</a>
+                    <a href="#gallery">📷 Gallery</a>
+                </div>
+            </section>
 
-    <!-- about me section details -->
-    <section id="about">
-      <h2><font color="#662d82">(｡♥‿♥｡) About Me ♡( ◡‿◡ )</font></h2>
-      <!-- card container using table so centered and may breathing room -->
-      <table border="1" bordercolor="#d6c2e8" cellpadding="14" cellspacing="0" bgcolor="#ffffff" width="75%">
-        <tr>
-          <td align="center">
-            <p>
-              Hello there! I am <strong>Samantha Erin B. Aquino</strong>, a 2nd Year <em>Bachelor of Science in Information Technology (BSIT)</em> student currently residing in the <strong>Philippines</strong>. 🪻
-            </p>
-            <p>
-              I’m currently studying at <strong>Asia Pacific College (APC)</strong> located at <address>3 Humabon Place, Magallanes Village, Makati City, Metro Manila, Philippines (1232)</address>. I am passionately working towards finishing my bachelor’s degree, and I am honored to currently hold <strong>3 scholarships</strong> that actively support my tuition and academic endeavors! 🎓✨
-            </p>
-            <p>
-              <strong>Why BSIT?</strong> I chose Information Technology because I am acutely aware of how incredibly fast-paced technology evolves every single day. Asia Pacific College is recognized as a credited <em>Center of Excellence in IT</em>, making it the perfect home institution to fulfill my scholarship standards and future ambitions.
-            </p>
-          </td>
-        </tr>
-      </table>
-    </section>
+            <section class="panel">
+                <h3>currently into...</h3>
+                <p style="font-size:12px;line-height:1.8">
+                    🦋 Butterfly collecting<br>
+                    💻 Web development<br>
+                    🎮 Gaming<br>
+                    📚 Learning random things
+                </p>
+            </section>
 
-    <hr width="80%" color="#d6c2e8">
+        </aside>
 
-    <!-- orgs and tech exp -->
-    <section id="it-exp">
-      <h2><font color="#662d82">₍ᐢ. ̫.ᐢ₎ IT Experience &amp; Technical Journey ⌨️ ✧*̥˚</font></h2>
-      <p>As far as my IT experience goes, I believe in getting hands-on with code, design, and systems:</p>
-      
-      <!-- align left inside table cell para readable yung bullet points -->
-      <table border="1" bordercolor="#d6c2e8" cellpadding="12" cellspacing="0" bgcolor="#ffffff" width="75%">
-        <tr>
-          <td align="left">
-            <p>
-              💜 <strong>Mini Hackathons &amp; College Orgs:</strong> Actively joined hackathons organized by student bodies like <strong>JPCS-APC</strong> (Junior Philippine Computer Society) and <strong>AWS</strong> student community groups.<br><br>
-              💜 <strong>Database Administration:</strong> Hands-on experience managing and administering student and organizational officer databases.<br><br>
-              💜 <strong>Game Programming (DASTRUC Finals):</strong> Collaborated closely with peers to design, architect, and code an interactive game applying Data Structures and Algorithms concepts.<br><br>
-              💜 <strong>UI/UX Design for Web Applications:</strong> Prototyping intuitive, pleasing user interfaces and user experiences for modern web applications.
-            </p>
-          </td>
-        </tr>
-      </table>
+        <!-- MIDDLE COLUMN -->
 
-      <br>
+        <div class="column">
 
-      <!-- debugging quote box -->
-      <table border="2" bordercolor="#a87fc5" cellpadding="10" cellspacing="0" bgcolor="#eee5f7" width="70%">
-        <tr>
-          <td align="center">
-            💡 <em>"For me, writing or generating code is the straightforward part — <strong>efficient debugging</strong> is the real art and challenge. My aspiration is to shift from simply decorating a webpage to making it think algorithmically, solving bugs with confidence and bringing fun, impactful software to life!"</em>
-          </td>
-        </tr>
-      </table>
-    </section>
+            <section class="panel welcome">
+                <h2>HELLO! ୨୧</h2>
 
-    <hr width="80%" color="#d6c2e8">
+                <p>
+                    Welcome to my personal website! I made this little
+                    space to show the things I love and to express myself.
+                    Feel free to look around! This site is still under
+                    construction, and I'm still figuring things out
+                    since I'm new to all of this. ♡
+                </p>
 
-    <!-- hobbies / interests stuff -->
-    <section id="interests">
-      <h2><font color="#662d82">૮₍´｡ᵔ ꈊ ᵔ｡₎ა Hobbies, Games &amp; Curiosities 🎮 🍰</font></h2>
-      <p>Being a delightfully chronically online person, I love balancing high-focus hobbies with relaxing downtime:</p>
-      
-      <table border="1" bordercolor="#d6c2e8" cellpadding="12" cellspacing="0" bgcolor="#ffffff" width="75%">
-        <tr>
-          <td align="center">
-            <p>
-              🎮 <strong>Soulslike Gaming:</strong> Conquering difficult bosses in <em>Elden Ring</em> &amp; <em>Dark Souls</em> series!<br><br>
-              📚 <strong>Knowledge &amp; Maps:</strong> Studying world history, geography, geopolitics, and cultural maps.<br><br>
-              🐾 <strong>Pet Mom:</strong> Spending quality snuggles &amp; pampering time with my darling pet cat.<br><br>
-              🧩 <strong>Brain Teasers:</strong> Solving Rubik's cubes and logic puzzles to stimulate the mind.
-            </p>
-          </td>
-        </tr>
-      </table>
+                <div class="welcome-art">🌷 ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა 🌷</div>
 
-      <!-- taxidermy highlight card -->
-      <h3><font color="#5e2b7a">🦋 Special Hobby: Taxidermy Butterfly Collection</font></h3>
-      <table border="1" bordercolor="#c4a5dc" cellpadding="10" cellspacing="0" bgcolor="#f9f5fc" width="70%">
-        <tr>
-          <td align="center">
-            Another unique aspect about me is that I collect taxidermied butterfly specimens! I am particularly fascinated by collecting swallowtails, and my all-time favorite is the iridescent <em>Papilio maackii</em> (Alpine Black Swallowtail) 🌿✨
-          </td>
-        </tr>
-      </table>
-    </section>
+                <div class="visitor">
+                    you are visitor number
+                    <strong>{{ visitorCount }}</strong>
+                    ✧ thanks for stopping by!
+                </div>
+            </section>
 
-    <hr width="80%" color="#d6c2e8">
+            <!-- ABOUT -->
 
-    <!-- goals & advocacy -->
-    <section id="goals">
-      <h2><font color="#662d82">( *ฅ́˘ฅ̀*) Goals &amp; Big Dreams ✧ 🌠 ✧</font></h2>
-      
-      <table border="1" bordercolor="#d6c2e8" cellpadding="12" cellspacing="0" bgcolor="#ffffff" width="75%">
-        <tr>
-          <td align="center">
-            🎓 <strong>Academic Milestone:</strong> To graduate as a <strong>Summa Cum Laude</strong> from Asia Pacific College if fate and hard work allow me!<br><br>
-            💜 <strong>Fulfilling Life:</strong> To build an honest, comfortable, peaceful, and truly fulfilling lifestyle.<br><br>
-            ✈️ <strong>Family Wanderlust:</strong> To travel the world and explore new countries with my family in the future. 🗺️
-          </td>
-        </tr>
-      </table>
+            <section class="panel" id="about">
+                <h2>୨୧ About Me ♡</h2>
 
-      <h3><font color="#5e2b7a">🎀 BREAKING STEREOTYPES IN TECH 🎀</font></h3>
-      
-      <!-- high contrast purple block for emphasis -->
-      <table border="2" bordercolor="#7b4b94" cellpadding="14" cellspacing="0" bgcolor="#5e2b7a" width="75%">
-        <tr>
-          <td align="center">
-            <font color="#ffffff">
-              <strong>"Honestly speaking, my dream is to break stereotypes and prove that women can truly excel and lead in the male-dominated field of STEM. As a future IT graduate, I want to show that gender has no bearing on technical capability and inspire the next generation of young girls to pursue their passions in tech without hesitation."</strong>
-            </font>
-          </td>
-        </tr>
-      </table>
-    </section>
+                <p style="font-size:13px;line-height:1.9">
+                    Hi! I'm <strong>Samantha Erin B. Aquino</strong>,
+                    but you can call me <strong>Clem</strong>.
+                    I'm a BS Information Technology student at
+                    <strong>Asia Pacific College (APC)</strong>
+                    in the Philippines. I'm working towards finishing
+                    my degree while making the most of the opportunities
+                    and scholarships that help support my studies. 🎓
+                </p>
 
-    <hr width="80%" color="#d6c2e8">
+                <br>
 
-    <!-- photo gallery: naka 2x3 grid table lang para pantay layout kahit walang css grid -->
-    <section id="gallery">
-      <h2><font color="#662d82">( ˶ˆ꒳ˆ˵ ) Clem's Picture Gallery &amp; Keepsakes 📷 💜</font></h2>
-      <p>Snapshots of student life, kitty moments, cosplay setups, and favorite people! Get to know me more!</p>
+                <p style="font-size:13px;line-height:1.9">
+                    <strong>Why BSIT?</strong> Technology changes so
+                    quickly, and I want to keep learning how things
+                    work behind the screen. I enjoy the mix of
+                    problem-solving, creativity, and building things
+                    that people can actually use. 💻
+                </p>
 
-      <table border="2" bordercolor="#bda0d8" cellpadding="8" cellspacing="6" bgcolor="#ffffff" summary="Gallery of photos">
-        <!-- row 1: butterflies, liz, reze -->
-        <tr bgcolor="#f9f5fc">
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize" 
-              alt="Gallery Photo 1" 
-              width="150" 
-              height="150"
-            >
+                <div class="cards" style="margin-top:12px">
+
+                    <div class="card">
+                        <h3>♡ A few things about me</h3>
+                        <ul>
+                            <li>Curious about how things work.</li>
+                            <li>Enjoy creative projects.</li>
+                            <li>Love science and technology.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>✧ Quick facts</h3>
+                        <p>Favorite bug: <em>Papilio maackii</em> 🦋</p>
+                        <p>Course: BSIT</p>
+                        <p>College: APC</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- IT EXPERIENCE -->
+
+            <section class="panel" id="it-exp">
+                <h2>⌨️ IT Experience & Technical Journey</h2>
+
+                <p style="font-size:13px;line-height:1.8">
+                    I'm still learning, but I enjoy getting hands-on
+                    with code, design, and systems. Here are a few
+                    things I've worked on:
+                </p>
+
+                <div class="cards" style="margin-top:12px">
+
+                    <article class="card">
+                        <h3>✦ College activities</h3>
+                        <p>
+                            Joined mini hackathons and activities
+                            organized by student communities,
+                            including JPCS-APC and AWS groups.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>▦ Databases</h3>
+                        <p>
+                            Worked with student and organizational
+                            officer databases, including organizing
+                            information and managing records.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>🎮 Game programming</h3>
+                        <p>
+                            Collaborated with classmates for the
+                            DASTRUC finals to design and code an
+                            interactive game using Data Structures
+                            and Algorithms concepts.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>🎨 UI/UX Design</h3>
+                        <p>
+                            Enjoy prototyping interfaces and thinking
+                            about how to make websites and applications
+                            easy and nice to use.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="quote">
+                    "Writing code is one thing, but figuring out
+                    why something isn't working is a whole different
+                    challenge. I'm learning to enjoy debugging and
+                    make my projects better, one fix at a time."
+                </div>
+            </section>
+
+            <!-- INTERESTS -->
+
+            <section class="panel" id="interests">
+                <h2>૮₍´｡ᵔ ꈊ ᵔ｡₎ა Hobbies & Curiosities</h2>
+
+                <div class="cards">
+
+                    <article class="card">
+                        <h3>🎮 Games</h3>
+                        <p>
+                            Soulslike games, especially the
+                            <em>Elden Ring</em> and
+                            <em>Dark Souls</em> series.
+                            I like a good challenge!
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>📚 Learning things</h3>
+                        <p>
+                            World history, geography, geopolitics,
+                            maps, and all kinds of random topics.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>🐾 Cats</h3>
+                        <p>
+                            Spending time with my cats and making
+                            sure they're happy and spoiled.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>🧩 Puzzles</h3>
+                        <p>
+                            Rubik's cubes, logic puzzles, and
+                            anything that makes me think.
+                        </p>
+                    </article>
+
+                    <article class="card full">
+                        <h3>🦋 My Butterfly Collection</h3>
+                        <p>
+                            One of my favorite hobbies is collecting
+                            framed butterfly specimens, especially
+                            swallowtails. My all-time favorite is
+                            the iridescent <em>Papilio maackii</em>.
+                            I love how their colors and patterns
+                            look almost unreal. 🌿
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- GOALS -->
+
+            <section class="panel" id="goals">
+                <h2>( *ฅ́˘ฅ̀*) Goals & Big Dreams ✧</h2>
+
+                <div class="cards">
+
+                    <article class="card">
+                        <h3>🎓 Academic goal</h3>
+                        <p>
+                            Graduate from Asia Pacific College
+                            as a Summa Cum Laude, if hard work
+                            and a little luck are on my side.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>🌷 A good life</h3>
+                        <p>
+                            Build an honest, comfortable,
+                            peaceful, and genuinely fulfilling life.
+                        </p>
+                    </article>
+
+                    <article class="card full">
+                        <h3>✈️ Places to see</h3>
+                        <p>
+                            Travel around the world and explore
+                            new countries with my family someday. 🗺️
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="quote">
+                    🎀 Breaking Stereotypes in Tech 🎀<br>
+                    I want to show that women can do well in STEM,
+                    lead projects, and build amazing things.
+                    I hope more girls feel comfortable exploring
+                    technology and pursuing whatever interests them.
+                </div>
+            </section>
+
+            <!-- GALLERY -->
+
+            <section class="panel" id="gallery">
+                <h2>( ˶ˆ꒳ˆ˵ ) Clem's Picture Gallery 📷</h2>
+
+                <p style="font-size:12px;line-height:1.7;margin-bottom:12px">
+                    A few snapshots of things and people I love.
+                    Click a photo to take a closer look! ♡
+                </p>
+
+                <div class="filters">
+                    <button
+                        v-for="filter in filters"
+                        :key="filter"
+                        :class="{active: activeFilter === filter}"
+                        @click="activeFilter = filter">
+                        {{ filter }}
+                    </button>
+                </div>
+
+                <div class="gallery">
+
+                    <button
+                        class="gallery-item"
+                        v-for="photo in filteredPhotos"
+                        :key="photo.title"
+                        @click="selectedPhoto = photo">
+
+                        <img :src="photo.src" :alt="photo.title" loading="lazy">
+                        <span>{{ photo.emoji }} {{ photo.title }}</span>
+
+                    </button>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+
+        <aside class="column right-column">
+
+            <section class="panel">
+                <h3>♡ site menu</h3>
+
+                <div class="side-links">
+                    <a href="#guestbook">💌 Guestbook</a>
+                    <a href="#interests">🦋 Favorite things</a>
+                    <a href="#it-exp">⌨️ My IT corner</a>
+                    <a href="#gallery">📸 Gallery</a>
+                    <a href="#goals">🌱 Future plans</a>
+                </div>
+
+                <div style="text-align:center;font-size:38px;margin-top:15px;animation:bob 3s infinite">
+                    🐈
+                </div>
+
+                <p style="text-align:center;font-size:11px">
+                    a tiny visitor says hi!
+                </p>
+            </section>
+
+            <!-- GUESTBOOK -->
+
+            <section class="panel" id="guestbook">
+                <h2>💌 Guestbook</h2>
+
+                <p style="font-size:11px;line-height:1.7;margin-bottom:10px">
+                    Leave a little message before you go!
+                    Your entry stays in this browser. ♡
+                </p>
+
+                <form class="guest-form" @submit.prevent="addGuest">
+                    <input
+                        v-model.trim="guestName"
+                        placeholder="your name / nickname"
+                        maxlength="30"
+                        required>
+
+                    <textarea
+                        v-model.trim="guestMessage"
+                        placeholder="write something nice..."
+                        maxlength="240"
+                        required>
+                    </textarea>
+
+                    <button type="submit">sign my guestbook ♡</button>
+                </form>
+
+                <div style="max-height:200px;overflow-y:auto;margin-top:10px">
+
+                    <div
+                        class="guest-entry"
+                        v-for="entry in guestbook"
+                        :key="entry.id">
+
+                        <strong>{{ entry.name }}</strong>
+                        · {{ entry.date }}<br>
+                        {{ entry.message }}
+
+                    </div>
+
+                    <p v-if="guestbook.length === 0"
+                    style="font-size:11px;color:var(--muted)">
+                        No messages yet. Be the first! ✧
+                    </p>
+
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>✿ little reminder</h3>
+
+                <p style="font-size:12px;line-height:1.8">
+                    Take your time, stay curious, and don't forget
+                    to enjoy the little things. ♡
+                </p>
+
+                <div style="text-align:center;font-size:25px">
+                    🌼 🐛 🌱
+                </div>
+            </section>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        <div style="font-size:20px;color:var(--pink-dark)">
+            ୨୧ ┈┈┈ ૮₍ ˶•⤙• ˶₎ა ┈┈┈ ୨୧
+        </div>
+
+        <p>Thanks for visiting my little corner of the internet! ♡</p>
+        <p>Made with love, curiosity, and probably too many tabs open.</p>
+        <p>WEBPROG · Personal Website Project · © {{ year }} Clem</p>
+
+        <a href="https://apc.edu.ph" target="_blank" rel="noopener noreferrer">
+            Asia Pacific College ↗
+        </a>
+    </footer>
+
+</div>
+
+<!-- GALLERY POPUP -->
+
+<transition name="fade">
+    <div class="modal" v-if="selectedPhoto" @click.self="selectedPhoto = null">
+
+        <div class="modal-content">
+            <h3>{{ selectedPhoto.emoji }} {{ selectedPhoto.title }}</h3>
+
+            <img :src="selectedPhoto.src" :alt="selectedPhoto.title">
+
             <br>
-            <strong><font color="#5e2b7a">🦋 Butterflies</font></strong>
-          </td>
 
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize" 
-              alt="Gallery Photo 2" 
-              width="150" 
-              height="150"
-            >
-            <br>
-            <strong><font color="#5e2b7a">🌸 My BFF Liz</font></strong>
-          </td>
+            <button @click="selectedPhoto = null">
+                close ♡
+            </button>
+        </div>
 
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize" 
-              alt="Gallery Photo 3" 
-              width="150" 
-              height="150"
-            >
-            <br>
-            <strong><font color="#5e2b7a">💻 Reze Arc the Movie!</font></strong>
-          </td>
-        </tr>
-        
-        <!-- row 2: vani, fem draco, patches -->
-        <tr bgcolor="#f9f5fc">
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-f7accd7e0baf8d59b27fa91ddb085ed4/views/imgpsh_fullsize" 
-              alt="Gallery Photo 4" 
-              width="150" 
-              height="150"
-            >
-            <br>
-            <strong><font color="#5e2b7a">🐱 My Kitten Vani</font></strong>
-          </td>
+    </div>
+</transition>
 
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d12-43f02e4478baa463ca5637ac223a5d71/views/imgpsh_fullsize" 
-              alt="Gallery Photo 5" 
-              width="150" 
-              height="150"
-            >
-            <br>
-            <strong><font color="#5e2b7a">🎮 Fem Draco Cosplay</font></strong>
-          </td>
+<!-- FLOATING DECORATIONS -->
 
-          <td align="center">
-            <img 
-              src="https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d8-89f7f57625da47cc89d27fa4cf01deb9/views/imgpsh_fullsize" 
-              alt="Gallery Photo 6" 
-              width="150" 
-              height="150"
-            >
-            <br>
-            <strong><font color="#5e2b7a">🐱 My Cat Patches</font></strong>
-          </td>
-        </tr>
-      </table>
-    </section>
+<span
+    v-for="sparkle in sparkles"
+    :key="sparkle.id"
+    class="sparkle"
+    :style="sparkle.style">
+    {{ sparkle.symbol }}
+</span>
 
-  </main>
+</div>
 
-  <hr width="80%" color="#d6c2e8">
+<script>
+const { createApp } = Vue;
 
-  <!-- footer / credits area -->
-  <footer>
-    <p><font color="#a47bb8">˙ᵕ˙ ┈┈┈ ૮₍ ˶•⤙• ˶₎ა ┈┈┈ ˙ᵕ˙</font></p>
-    <p>Nice meeting u! Once again, I'm 💜 <strong>Samantha Erin B. Aquino (Clem)</strong> &bull; Asia Pacific College BSIT</p>
-    <p><small><font color="#7a558f">WEBPROG &bull; Week 2 Day 01 Activities &bull; Task 03</font></small></p>
-  </footer>
+createApp({
 
-</center>
+    data() {
+        return {
+            darkMode: localStorage.getItem("clem-theme") === "dark",
+
+            visitorCount: 0,
+
+            activeFilter: "All",
+
+            selectedPhoto: null,
+
+            guestName: "",
+            guestMessage: "",
+
+            guestbook: [],
+
+            year: new Date().getFullYear(),
+
+            filters: [
+                "All",
+                "Butterflies",
+                "People",
+                "Cosplay",
+                "Cats"
+            ],
+
+            sparkles: [],
+
+            photos: [
+                {
+                    title: "Butterflies",
+                    emoji: "🦋",
+                    category: "Butterflies",
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize"
+                },
+                {
+                    title: "My BFF Liz",
+                    emoji: "🌸",
+                    category: "People",
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize"
+                },
+                {
+                    title: "Reze Arc",
+                    emoji: "💻",
+                    category: "Cosplay",
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize"
+                },
+                {
+                    title: "My kitten Vani",
+                    emoji: "🐱",
+                    category: "Cats",
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-f7accd7e0baf8d59b27fa91ddb085ed4/views/imgpsh_fullsize"
+                },
+                {
+                    title: "Fem Draco cosplay",
+                    emoji: "🎮",
+                    category: "Cosplay",
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d12-43f02e4478baa463ca5637ac223a5d71/views/imgpsh_fullsize"
+                },
+                {
+                    title: "My cat Patches",
+                    emoji: "🐾",
+                    category: "Cats",
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d8-89f7f57625da47cc89d27a4cf01deb9/views/imgpsh_fullsize"
+                }
+            ]
+        };
+    },
+
+    computed: {
+        filteredPhotos() {
+            if (this.activeFilter === "All") {
+                return this.photos;
+            }
+
+            return this.photos.filter(photo =>
+                photo.category === this.activeFilter
+            );
+        }
+    },
+
+    methods: {
+
+        toggleTheme() {
+            this.darkMode = !this.darkMode;
+
+            document.body.classList.toggle(
+                "dark",
+                this.darkMode
+            );
+
+            localStorage.setItem(
+                "clem-theme",
+                this.darkMode ? "dark" : "light"
+            );
+        },
+
+        addGuest() {
+            const entry = {
+                id: Date.now(),
+                name: this.guestName,
+                message: this.guestMessage,
+                date: new Date().toLocaleDateString()
+            };
+
+            this.guestbook.unshift(entry);
+
+            localStorage.setItem(
+                "clem-guestbook",
+                JSON.stringify(this.guestbook)
+            );
+
+            this.guestName = "";
+            this.guestMessage = "";
+        },
+
+        makeSparkles() {
+            const symbols = ["✧", "♡", "✿", "⋆"];
+
+            this.sparkles = Array.from(
+                { length: 12 },
+                (_, index) => ({
+                    id: index,
+                    symbol: symbols[index % symbols.length],
+
+                    style: {
+                        left: Math.random() * 100 + "%",
+                        bottom: "-30px",
+                        fontSize: 12 + Math.random() * 13 + "px",
+                        animationDelay: Math.random() * 7 + "s",
+                        animationDuration: 5 + Math.random() * 5 + "s"
+                    }
+                })
+            );
+        }
+
+    },
+
+    mounted() {
+
+        document.body.classList.toggle(
+            "dark",
+            this.darkMode
+        );
+
+        this.visitorCount =
+            Number(localStorage.getItem("clem-visits") || 0) + 1;
+
+        localStorage.setItem(
+            "clem-visits",
+            this.visitorCount
+        );
+
+        try {
+            this.guestbook = JSON.parse(
+                localStorage.getItem("clem-guestbook") || "[]"
+            );
+        } catch {
+            this.guestbook = [];
+        }
+
+        this.makeSparkles();
+    }
+
+}).mount("#app");
+</script>
+
 </body>
 </html>
