@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,378 +12,373 @@
 </head>
 <body>
 <div id="app">
-    <div class="site">
+<div class="site">
 
-        <header class="banner">
-            <div class="banner-content">
-                <span>✿ WELCOME TO MY LITTLE WORLD ✿</span>
-                <h1>Clem's Little Corner ♡</h1>
-                <p>a little bit of everything that makes me, me ✧</p>
-            </div>
-            <div class="banner-flower">🌷</div>
-        </header>
-
-        <nav>
-            <a href="#home" class="brand">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა Clem's Space</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#it-exp">IT Life</a>
-                <a href="#interests">Interests</a>
-                <a href="#goals">Dreams</a>
-                <a href="#gallery">Gallery</a>
-                <a href="#guestbook">Guestbook</a>
-            </div>
-            <button class="theme-btn" @click="toggleTheme">
-                {{ darkMode ? '☀️' : '🌙' }}
-            </button>
-        </nav>
-
-        <main class="layout" id="home">
-
-            <aside class="column left-column">
-                <section class="panel profile">
-                    <div class="profile-label">✧ THE GIRL BEHIND THE SCREEN ✧</div>
-                    <img class="avatar"
-                         src="introduction/Image%20(5).jpeg"
-                         alt="Clem's profile picture">
-
-                    <h2>Samantha Erin B. Aquino</h2>
-                    <p class="nickname">but you can call me Clem ♡</p>
-                    <div class="status">● ONLINE & DREAMING</div>
-
-                    <div class="tags">
-                        <span>🎀 STEM</span>
-                        <span>🦋 COLLECTOR</span>
-                        <span>🎮 GAMER</span>
-                    </div>
-
-                    <div class="profile-info">
-                        <p>♡ Course: BS Information Technology</p>
-                        <p>♡ School: Asia Pacific College</p>
-                        <p>♡ Location: Philippines 🇵🇭</p>
-                        <p>♡ Birthday: September 13</p>
-                    </div>
-
-                    <div class="profile-deco">🪻 ✿ 🦋 ✿ 🪻</div>
-                </section>
-
-                <section class="panel">
-                    <h3>✧ navigation ✧</h3>
-                    <div class="side-links">
-                        <a href="#about">♡ About me</a>
-                        <a href="#it-exp">⌨️ IT experience</a>
-                        <a href="#interests">🎮 My interests</a>
-                        <a href="#goals">🌠 My dreams</a>
-                        <a href="#gallery">📷 Photo gallery</a>
-                    </div>
-                </section>
-
-                <section class="panel">
-                    <h3>currently obsessed with...</h3>
-                    <p class="small-text">
-                        🦋 Butterfly collecting<br>
-                        💻 Web development<br>
-                        🎮 Gaming<br>
-                        📚 Learning random things<br>
-                        🎧 Music and playlists
-                    </p>
-                </section>
-            </aside>
-
-            <div class="column main-column">
-
-                <section class="panel welcome">
-                    <div class="welcome-label">♡ A LITTLE INTRODUCTION ♡</div>
-                    <h2>HELLO, INTERNET! ୨୧</h2>
-                    <p>
-                        Welcome to my little corner of the internet!
-                        This is where I share a little about myself,
-                        the things I enjoy, my interests, and the
-                        things I hope to accomplish someday.
-                    </p>
-                    <div class="welcome-art">🌷 ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა 🌷</div>
-                    <p class="welcome-bottom">
-                        Feel free to explore. Make yourself at home! ♡
-                    </p>
-                    <div class="visitor">
-                        ✧ You are visitor number <strong>{{ visitorCount }}</strong> ✧
-                    </div>
-                </section>
-
-                <section class="panel" id="about">
-                    <div class="section-label">01 / GET TO KNOW ME</div>
-                    <h2>୨୧ A Little About Me</h2>
-                    <p>
-                        Hi! I'm Samantha Erin B. Aquino, but most people
-                        call me Clem. I'm an Information Technology
-                        student at Asia Pacific College.
-                    </p>
-                    <p>
-                        I'm someone who's curious about a lot of things.
-                        I enjoy exploring technology, science, creative
-                        projects, and pretty much anything that catches
-                        my interest. I like learning how things work,
-                        especially the things we don't usually notice
-                        in our everyday lives.
-                    </p>
-                    <p>
-                        Outside academics, I spend my time gaming,
-                        collecting butterfly specimens, listening to
-                        music, and discovering new hobbies. I'm still
-                        figuring things out, but that's part of the fun!
-                        ♡
-                    </p>
-
-                    <div class="cards">
-                        <article class="card">
-                            <h3>♡ My personality</h3>
-                            <p>Curious, creative, detail-oriented, and always interested in learning something new.</p>
-                        </article>
-                        <article class="card">
-                            <h3>✧ Random facts</h3>
-                            <p>September baby, butterfly collector, gamer, and someone who loves making things look pretty.</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="panel" id="it-exp">
-                    <div class="section-label">02 / MY ACADEMIC JOURNEY</div>
-                    <h2>⌨️ My IT Journey</h2>
-                    <p>
-                        I'm currently exploring the world of Information
-                        Technology. There's still so much to learn, but
-                        I've started getting familiar with different
-                        tools, programming concepts, and web development.
-                    </p>
-
-                    <div class="cards">
-                        <article class="card">
-                            <div class="card-icon">🌐</div>
-                            <h3>Web Development</h3>
-                            <p>Learning HTML, CSS, JavaScript, Vue.js, and how to create functional websites.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">▦</div>
-                            <h3>Database Management</h3>
-                            <p>Exploring database structures, relationships, normalization, and organizing information.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">🎮</div>
-                            <h3>Game Development</h3>
-                            <p>Working with classmates on an interactive game while applying programming and DSA concepts.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">🎨</div>
-                            <h3>UI/UX Design</h3>
-                            <p>Designing interfaces, experimenting with layouts, and creating user-friendly experiences.</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="panel" id="interests">
-                    <div class="section-label">03 / THINGS I LOVE</div>
-                    <h2>૮₍´｡ᵔ ꈊ ᵔ｡₎ა Hobbies & Interests</h2>
-
-                    <div class="interest-item">
-                        <div class="interest-icon">🦋</div>
-                        <div>
-                            <h3>Butterfly Collecting</h3>
-                            <p>
-                                I collect framed butterfly specimens,
-                                especially swallowtails. I love their
-                                intricate patterns, colors, and the
-                                science behind them. One of my favorites
-                                is Papilio maackii!
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="interest-item">
-                        <div class="interest-icon">🎮</div>
-                        <div>
-                            <h3>Gaming</h3>
-                            <p>
-                                I enjoy challenging games, especially
-                                Soulslike titles such as Elden Ring
-                                and Dark Souls. I also enjoy exploring
-                                different game worlds and stories.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="interest-item">
-                        <div class="interest-icon">📚</div>
-                        <div>
-                            <h3>Random Knowledge</h3>
-                            <p>
-                                I like learning about world history,
-                                geography, science, and other random
-                                topics. I can go down a rabbit hole
-                                researching something completely
-                                unexpected.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="interest-item">
-                        <div class="interest-icon">🎧</div>
-                        <div>
-                            <h3>Music & Creativity</h3>
-                            <p>
-                                I enjoy listening to music, making
-                                playlists, journaling, and working on
-                                creative projects.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel" id="goals">
-                    <div class="section-label">04 / LOOKING AHEAD</div>
-                    <h2>🌠 Goals & Big Dreams</h2>
-
-                    <div class="cards">
-                        <article class="card">
-                            <div class="card-icon">🎓</div>
-                            <h3>Academic Goals</h3>
-                            <p>Graduate from college with excellent academic standing and make my family proud.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">💻</div>
-                            <h3>Career Goals</h3>
-                            <p>Build a career where I can combine technology, creativity, and problem-solving.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">✈️</div>
-                            <h3>Travel the World</h3>
-                            <p>Explore different countries, experience new cultures, and travel with my family.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">🌷</div>
-                            <h3>Personal Growth</h3>
-                            <p>Build a peaceful, comfortable, and fulfilling life while continuing to grow as a person.</p>
-                        </article>
-                    </div>
-
-                    <div class="quote">
-                        "You don't have to have everything figured out.
-                        Just keep going, one little step at a time." ♡
-                    </div>
-                </section>
-
-                <section class="panel" id="gallery">
-                    <div class="section-label">05 / MY LITTLE PHOTO ALBUM</div>
-                    <h2>📷 Memories & Little Things</h2>
-                    <p class="small-text gallery-intro">
-                        Some of my favorite people, hobbies, and moments
-                        collected in one place. Click a photo to see it
-                        up close! ♡
-                    </p>
-
-                    <div class="filters">
-                        <button v-for="filter in filters"
-                                :key="filter"
-                                :class="{active: activeFilter === filter}"
-                                @click="activeFilter = filter">
-                            {{ filter }}
-                        </button>
-                    </div>
-
-                    <div class="gallery">
-                        <button class="gallery-item"
-                                v-for="photo in filteredPhotos"
-                                :key="photo.title"
-                                @click="selectedPhoto = photo">
-                            <img :src="photo.src" :alt="photo.title" loading="lazy">
-                            <span>{{ photo.emoji }} {{ photo.title }}</span>
-                        </button>
-                    </div>
-                </section>
-
-            </div>
-
-            <aside class="column right-column">
-
-                <section class="panel">
-                    <h3>♡ a little corner</h3>
-                    <div class="mascot">🐈</div>
-                    <p class="center small-text">
-                        A tiny visitor says hi!
-                        Hope you're having a lovely day. ♡
-                    </p>
-                </section>
-
-                <section class="panel" id="guestbook">
-                    <h2>💌 Guestbook</h2>
-                    <p class="small-text">
-                        Leave a little message before you go!
-                    </p>
-
-                    <form class="guest-form" @submit.prevent="addGuest">
-                        <input v-model.trim="guestName"
-                               placeholder="Your name / nickname"
-                               maxlength="30" required>
-
-                        <textarea v-model.trim="guestMessage"
-                                  placeholder="Write something nice..."
-                                  maxlength="240" required></textarea>
-
-                        <button type="submit">Sign my guestbook ♡</button>
-                    </form>
-
-                    <div class="guest-list">
-                        <div class="guest-entry"
-                             v-for="entry in guestbook"
-                             :key="entry.id">
-                            <strong>{{ entry.name }}</strong>
-                            <span class="guest-date">{{ entry.date }}</span>
-                            <p>{{ entry.message }}</p>
-                        </div>
-
-                        <p v-if="guestbook.length === 0" class="small-text">
-                            No messages yet. Be the first! ✧
-                        </p>
-                    </div>
-                </section>
-
-                <section class="panel">
-                    <h3>✿ today's reminder</h3>
-                    <p class="small-text">
-                        Take your time. Stay curious.
-                        Enjoy the little things. You got this! ♡
-                    </p>
-                    <div class="mascot">🌼 🐛 🌱</div>
-                </section>
-
-            </aside>
-        </main>
-
-        <footer>
-            <div class="footer-deco">୨୧ ┈┈┈ ✿ ┈┈┈ ୨୧</div>
-            <p>Thank you for visiting my little corner of the internet! ♡</p>
-            <p>Made with curiosity, creativity, and a little bit of code.</p>
-            <p>WEBPROG · Personal Website Project · © {{ year }} Clem</p>
-            <a href="#home">Back to top ↑</a>
-        </footer>
-    </div>
-
-    <transition name="fade">
-        <div class="modal" v-if="selectedPhoto" @click.self="selectedPhoto = null">
-            <div class="modal-content">
-                <h3>{{ selectedPhoto.emoji }} {{ selectedPhoto.title }}</h3>
-                <img :src="selectedPhoto.src" :alt="selectedPhoto.title">
-                <p>{{ selectedPhoto.description }}</p>
-                <button @click="selectedPhoto = null">Close ♡</button>
-            </div>
+    <header class="banner">
+        <div>
+            <h1>Clem's Little Corner ♡</h1>
+            <p>a tiny collection of things that make me, me ✧</p>
         </div>
-    </transition>
+    </header>
 
-    <span v-for="sparkle in sparkles"
-          :key="sparkle.id"
-          class="sparkle"
-          :style="sparkle.style">{{ sparkle.symbol }}</span>
+    <nav>
+        <div class="brand">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა Clem's Space</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#it-exp">IT Life</a>
+            <a href="#interests">Interests</a>
+            <a href="#goals">Dreams</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#guestbook">Guestbook</a>
+        </div>
+        <button class="theme-btn" @click="toggleTheme">
+            {{ darkMode ? '☀️ Light' : '🌙 Night' }}
+        </button>
+    </nav>
+
+    <main class="layout">
+
+        <aside class="column left-column">
+            <section class="panel profile">
+                <img class="avatar"
+                src="https://as-prod.asyncgw.teams.microsoft.com/v1/52be4e6c-e5e3-453c-9743-1f4b4fd558a7/objects/0-ea-d11-f6905d8af805b811f67f9df498731c31/views/imgpsh_fullsize"
+                alt="Profile picture">
+
+                <h2>Samantha Erin B. Aquino</h2>
+                <div class="status">● ONLINE & CODING</div>
+
+                <div class="tags">
+                    <span class="tag">★ STEM GIRL</span>
+                    <span class="tag">🦋 COLLECTOR</span>
+                    <span class="tag">🎮 GAMER</span>
+                </div>
+
+                <ul>
+                    <li>♡ Nickname: Clem</li>
+                    <li>♡ Course: BSIT</li>
+                    <li>♡ College: APC</li>
+                    <li>♡ Location: Philippines 🇵🇭</li>
+                    <li>♡ Birthday: September 13</li>
+                </ul>
+
+                <p class="profile-deco">🪻 ✿ 🦋 ✿ 🪻</p>
+            </section>
+
+            <section class="panel">
+                <h3>✧ quick links ✧</h3>
+                <div class="side-links">
+                    <a href="#about">♡ About me</a>
+                    <a href="#it-exp">⌨️ IT experience</a>
+                    <a href="#interests">🎮 Interests</a>
+                    <a href="#goals">🌠 Dreams</a>
+                    <a href="#gallery">📷 Gallery</a>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>currently into...</h3>
+                <p class="small-text">
+                    🦋 Butterfly collecting<br>
+                    💻 Web development<br>
+                    🎮 Gaming<br>
+                    📚 Learning random things
+                </p>
+            </section>
+        </aside>
+
+        <div class="column">
+
+            <section class="panel welcome">
+                <h2>HELLO! ୨୧</h2>
+                <p>
+                    Welcome to my personal website! I made this little
+                    space to show the things I love and to express myself.
+                    Feel free to look around! This site is still under
+                    construction, and I'm still figuring things out
+                    since I'm new to all of this. ♡
+                </p>
+                <div class="welcome-art">🌷 ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა 🌷</div>
+                <div class="visitor">
+                    you are visitor number
+                    <strong>{{ visitorCount }}</strong>
+                    ✧ thanks for stopping by!
+                </div>
+            </section>
+
+            <section class="panel" id="about">
+                <h2>୨୧ About Me ♡</h2>
+                <p>
+                    Hi! I'm <strong>Samantha Erin B. Aquino</strong>,
+                    but you can call me <strong>Clem</strong>.
+                    I'm an Information Technology student at
+                    <strong>Asia Pacific College (APC)</strong>
+                    in the Philippines.
+                </p>
+                <br>
+                <p>
+                    I'm interested in technology, science, and creative
+                    projects. I enjoy learning how things work behind
+                    the screen and exploring ways to combine creativity
+                    with problem-solving. 💻
+                </p>
+
+                <div class="cards">
+                    <div class="card">
+                        <h3>♡ A few things about me</h3>
+                        <ul>
+                            <li>Curious about how things work.</li>
+                            <li>Enjoy creative projects.</li>
+                            <li>Love science and technology.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>✧ Quick facts</h3>
+                        <p>Favorite butterfly: Papilio maackii 🦋</p>
+                        <p>Course: BSIT</p>
+                        <p>College: APC</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="it-exp">
+                <h2>⌨️ IT Experience & Technical Journey</h2>
+                <p>
+                    I'm still learning, but I enjoy getting hands-on
+                    with code, design, and systems. Here are a few
+                    things I've worked on:
+                </p>
+
+                <div class="cards">
+                    <article class="card">
+                        <h3>✦ College activities</h3>
+                        <p>
+                            Joined activities organized by student
+                            communities, including JPCS-APC and AWS groups.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>▦ Databases</h3>
+                        <p>
+                            Worked with databases, organizing information
+                            and managing records.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>🎮 Game programming</h3>
+                        <p>
+                            Collaborated with classmates to design
+                            and code an interactive game using
+                            Data Structures and Algorithms concepts.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>🎨 UI/UX Design</h3>
+                        <p>
+                            Enjoy prototyping interfaces and making
+                            websites and applications easier to use.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel" id="interests">
+                <h2>૮₍´｡ᵔ ꈊ ᵔ｡₎ა Hobbies & Curiosities</h2>
+                <div class="cards">
+                    <article class="card">
+                        <h3>🎮 Games</h3>
+                        <p>
+                            Soulslike games, especially Elden Ring
+                            and Dark Souls. I like a good challenge!
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>📚 Learning things</h3>
+                        <p>
+                            World history, geography, maps,
+                            and all kinds of random topics.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>🐾 Cats</h3>
+                        <p>
+                            Spending time with cats and making
+                            sure they're happy and spoiled.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>🧩 Puzzles</h3>
+                        <p>
+                            Rubik's cubes, logic puzzles,
+                            and anything that makes me think.
+                        </p>
+                    </article>
+                    <article class="card full">
+                        <h3>🦋 My Butterfly Collection</h3>
+                        <p>
+                            One of my favorite hobbies is collecting
+                            framed butterfly specimens, especially
+                            swallowtails. My all-time favorite is
+                            the iridescent Papilio maackii.
+                            I love their colors and patterns. 🌿
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel" id="goals">
+                <h2>( *ฅ́˘ฅ̀*) Goals & Big Dreams ✧</h2>
+                <div class="cards">
+                    <article class="card">
+                        <h3>🎓 Academic goal</h3>
+                        <p>
+                            Graduate from Asia Pacific College
+                            as a Summa Cum Laude.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>🌷 A good life</h3>
+                        <p>
+                            Build an honest, comfortable,
+                            peaceful, and fulfilling life.
+                        </p>
+                    </article>
+                    <article class="card full">
+                        <h3>✈️ Places to see</h3>
+                        <p>
+                            Travel around the world and explore
+                            new countries with my family someday. 🗺️
+                        </p>
+                    </article>
+                </div>
+
+                <div class="quote">
+                    🎀 Breaking Stereotypes in Tech 🎀<br>
+                    I want to show that women can do well in STEM,
+                    lead projects, and build amazing things.
+                </div>
+            </section>
+
+            <section class="panel" id="gallery">
+                <h2>( ˶ˆ꒳ˆ˵ ) Clem's Picture Gallery 📷</h2>
+                <p class="gallery-intro">
+                    A few snapshots of things and people I love.
+                    Click a photo to take a closer look! ♡
+                </p>
+
+                <div class="filters">
+                    <button
+                        v-for="filter in filters"
+                        :key="filter"
+                        :class="{active: activeFilter === filter}"
+                        @click="activeFilter = filter">
+                        {{ filter }}
+                    </button>
+                </div>
+
+                <div class="gallery">
+                    <button
+                        class="gallery-item"
+                        v-for="photo in filteredPhotos"
+                        :key="photo.title"
+                        @click="selectedPhoto = photo">
+                        <img :src="photo.src" :alt="photo.title" loading="lazy">
+                        <span>{{ photo.emoji }} {{ photo.title }}</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+
+        <aside class="column right-column">
+            <section class="panel">
+                <h3>♡ site menu</h3>
+                <div class="side-links">
+                    <a href="#guestbook">💌 Guestbook</a>
+                    <a href="#interests">🦋 Favorite things</a>
+                    <a href="#it-exp">⌨️ My IT corner</a>
+                    <a href="#gallery">📸 Gallery</a>
+                    <a href="#goals">🌱 Future plans</a>
+                </div>
+                <div class="mascot">🐈</div>
+                <p class="center small-text">a tiny visitor says hi!</p>
+            </section>
+
+            <section class="panel" id="guestbook">
+                <h2>💌 Guestbook</h2>
+                <p class="small-text">
+                    Leave a little message before you go!
+                    Your entry stays in this browser. ♡
+                </p>
+
+                <form class="guest-form" @submit.prevent="addGuest">
+                    <input v-model.trim="guestName"
+                        placeholder="your name / nickname"
+                        maxlength="30" required>
+
+                    <textarea v-model.trim="guestMessage"
+                        placeholder="write something nice..."
+                        maxlength="240" required></textarea>
+
+                    <button type="submit">sign my guestbook ♡</button>
+                </form>
+
+                <div class="guest-list">
+                    <div class="guest-entry"
+                        v-for="entry in guestbook"
+                        :key="entry.id">
+                        <strong>{{ entry.name }}</strong>
+                        · {{ entry.date }}<br>
+                        {{ entry.message }}
+                    </div>
+
+                    <p v-if="guestbook.length === 0" class="small-text">
+                        No messages yet. Be the first! ✧
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>✿ little reminder</h3>
+                <p class="small-text">
+                    Take your time, stay curious, and don't forget
+                    to enjoy the little things. ♡
+                </p>
+                <div class="mascot">🌼 🐛 🌱</div>
+            </section>
+        </aside>
+
+    </main>
+
+    <footer>
+        <div class="footer-deco">୨୧ ┈┈┈ ૮₍ ˶•⤙• ˶₎ა ┈┈┈ ୨୧</div>
+        <p>Thanks for visiting my little corner of the internet! ♡</p>
+        <p>Made with love, curiosity, and probably too many tabs open.</p>
+        <p>WEBPROG · Personal Website Project · © {{ year }} Clem</p>
+        <a href="https://apc.edu.ph" target="_blank" rel="noopener noreferrer">
+            Asia Pacific College ↗
+        </a>
+    </footer>
+
 </div>
 
+<transition name="fade">
+    <div class="modal" v-if="selectedPhoto" @click.self="selectedPhoto = null">
+        <div class="modal-content">
+            <h3>{{ selectedPhoto.emoji }} {{ selectedPhoto.title }}</h3>
+            <img :src="selectedPhoto.src" :alt="selectedPhoto.title">
+            <button @click="selectedPhoto = null">close ♡</button>
+        </div>
+    </div>
+</transition>
+
+<span v-for="sparkle in sparkles"
+    :key="sparkle.id"
+    class="sparkle"
+    :style="sparkle.style">
+    {{ sparkle.symbol }}
+</span>
+
+</div>
 <script src="script.js"></script>
 </body>
 </html>
