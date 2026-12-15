@@ -28,19 +28,19 @@ createApp({
                     title: "Butterflies",
                     emoji: "🦋",
                     category: "Butterflies",
-                    src: "image (11).jpeg"                
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize"                
                 },
                 {
                     title: "My BFF Liz",
                     emoji: "🌸",
                     category: "People",
-                    src: "liz.jpeg"
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize"
                 },
                 {
                     title: "Reze Arc",
                     emoji: "💻",
                     category: "Cosplay",
-                    src: "image (9).jpeg"
+                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize"
                 },
                 {
                     title: "My kitten Vani",
