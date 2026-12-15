@@ -28,7 +28,8 @@ createApp({
                     title: "Butterflies",
                     emoji: "🦋",
                     category: "Butterflies",
-                    src: "butterflies.jpeg"                },
+                    src: "butterflies.jpeg"                
+                },
                 {
                     title: "My BFF Liz",
                     emoji: "🌸",
