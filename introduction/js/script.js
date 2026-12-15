@@ -28,37 +28,36 @@ createApp({
                     title: "Butterflies",
                     emoji: "🦋",
                     category: "Butterflies",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize"
-                },
+                    src: "butterflies.jpeg"                },
                 {
                     title: "My BFF Liz",
                     emoji: "🌸",
                     category: "People",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize"
+                    src: "liz.jpeg"
                 },
                 {
                     title: "Reze Arc",
                     emoji: "💻",
                     category: "Cosplay",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize"
+                    src: "reze.jpeg"
                 },
                 {
                     title: "My kitten Vani",
                     emoji: "🐱",
                     category: "Cats",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-f7accd7e0baf8d59b27fa91ddb085ed4/views/imgpsh_fullsize"
+                    src: "vani.jpeg"
                 },
                 {
                     title: "Fem Draco cosplay",
                     emoji: "🎮",
                     category: "Cosplay",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d12-43f02e4478baa463ca5637ac223a5d71/views/imgpsh_fullsize"
+                    src: "draco.jpeg"
                 },
                 {
                     title: "My cat Patches",
                     emoji: "🐾",
                     category: "Cats",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d8-89f7f57625da47cc89d27a4cf01deb9/views/imgpsh_fullsize"
+                    src: "patches.jpeg"
                 }
             ]
         };
