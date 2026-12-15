@@ -28,7 +28,7 @@ createApp({
                     title: "Butterflies",
                     emoji: "🦋",
                     category: "Butterflies",
-                    src: "butterflies.jpeg"                
+                    src: "image (11).jpeg"                
                 },
                 {
                     title: "My BFF Liz",
@@ -40,7 +40,7 @@ createApp({
                     title: "Reze Arc",
                     emoji: "💻",
                     category: "Cosplay",
-                    src: "reze.jpeg"
+                    src: "image (9).jpeg"
                 },
                 {
                     title: "My kitten Vani",
@@ -58,7 +58,7 @@ createApp({
                     title: "My cat Patches",
                     emoji: "🐾",
                     category: "Cats",
-                    src: "patches.jpeg"
+                    src: "image (6).jpeg"
                 }
             ]
         };
