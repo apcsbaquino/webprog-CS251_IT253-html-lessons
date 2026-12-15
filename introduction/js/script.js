@@ -25,40 +25,46 @@ createApp({
 
             photos: [
                 {
-                    title: "Butterflies",
+                    title: "My Butterfly Collection",
                     emoji: "🦋",
                     category: "Butterflies",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d2-ba933b112f1f3ec14c53570f513c2f6f/views/imgpsh_fullsize"
+                    description: "A little appreciation for my favorite specimens!",
+                    src: "introduction/Image%20(11).jpeg"
                 },
                 {
-                    title: "My BFF Liz",
+                    title: "My Friend Liz",
                     emoji: "🌸",
                     category: "People",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d3-f1890f71d88572407fe5c579468cb894/views/imgpsh_fullsize"
+                    description: "A picture with my friend Liz!",
+                    src: "introduction/Image%20(10).jpeg"
                 },
                 {
-                    title: "Reze Arc",
-                    emoji: "💻",
+                    title: "Reze",
+                    emoji: "💗",
                     category: "Cosplay",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-ccc10a20a0c9bf11e874a56263ee9d5c/views/imgpsh_fullsize"
+                    description: "Reze from Chainsaw Man.",
+                    src: "introduction/Image%20(9).jpeg"
                 },
                 {
-                    title: "My kitten Vani",
+                    title: "My Kitten Vani",
                     emoji: "🐱",
                     category: "Cats",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d9-f7accd7e0baf8d59b27fa91ddb085ed4/views/imgpsh_fullsize"
+                    description: "Meet Vani!",
+                    src: "introduction/Image%20(8).jpeg"
                 },
                 {
-                    title: "Fem Draco cosplay",
-                    emoji: "🎮",
+                    title: "Fem Draco Cosplay",
+                    emoji: "🎀",
                     category: "Cosplay",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d12-43f02e4478baa463ca5637ac223a5d71/views/imgpsh_fullsize"
+                    description: "My Fem Draco cosplay!",
+                    src: "introduction/Image%20(7).jpeg"
                 },
                 {
-                    title: "My cat Patches",
+                    title: "My Cat Patches",
                     emoji: "🐾",
                     category: "Cats",
-                    src: "https://as-prod.asyncgw.teams.microsoft.com/v1/objects/0-jhb-d8-89f7f57625da47cc89d27a4cf01deb9/views/imgpsh_fullsize"
+                    description: "A little picture of Patches.",
+                    src: "introduction/Image%20(6).jpeg"
                 }
             ]
         };
@@ -92,6 +98,10 @@ createApp({
         },
 
         addGuest() {
+            if (!this.guestName || !this.guestMessage) {
+                return;
+            }
+
             const entry = {
                 id: Date.now(),
                 name: this.guestName,
@@ -122,8 +132,8 @@ createApp({
                         left: Math.random() * 100 + "%",
                         bottom: "-30px",
                         fontSize: 12 + Math.random() * 13 + "px",
-                        animationDelay: Math.random() * 7 + "s",
-                        animationDuration: 5 + Math.random() * 5 + "s"
+                        animationDelay: Math.random() * 8 + "s",
+                        animationDuration: 6 + Math.random() * 5 + "s"
                     }
                 })
             );
